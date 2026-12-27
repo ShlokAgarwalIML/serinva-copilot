@@ -5,142 +5,162 @@
  "posts answered": 255,
  "all answered": {
   "Lean v2": {
-   "log MAE": 0.6984,
-   "median miss, times": 1.6826,
-   "median actual / forecast": 1.0662,
-   "80% range held": 0.8549,
-   "average width (log)": 2.3711,
-   "typical width, high / low": 9.7493,
-   "range score, lower is better": 3.392
+   "log MAE": 0.69842,
+   "median miss, times": 1.682615,
+   "median actual / forecast": 1.066172,
+   "80% range held": 0.854902,
+   "average width (log)": 2.371144,
+   "typical width, high / low": 9.749281,
+   "range score, lower is better": 3.39199
   },
   "gemini-3.8-flash": {
-   "log MAE": 0.7181,
-   "median miss, times": 1.6811,
-   "median actual / forecast": 0.9278,
-   "80% range held": 0.7686,
-   "average width (log)": 2.0141,
-   "typical width, high / low": 6.6667,
-   "range score, lower is better": 3.4385
+   "log MAE": 0.718114,
+   "median miss, times": 1.68105,
+   "median actual / forecast": 0.92783,
+   "80% range held": 0.768627,
+   "average width (log)": 2.014129,
+   "typical width, high / low": 6.666667,
+   "range score, lower is better": 3.438473
   },
   "usual views": {
-   "log MAE": 0.735,
-   "median miss, times": 1.6793,
-   "median actual / forecast": 0.8671
+   "log MAE": 0.734999,
+   "median miss, times": 1.679311,
+   "median actual / forecast": 0.867052
   },
+  "closer on": {
+   "Lean v2": 129,
+   "gemini-3.8-flash": 126
+  },
+  "paired p-value": 0.272936,
   "Lean v2 error lower by": [
-   0.0274,
-   -0.0241,
-   0.0756
+   0.027425,
+   -0.024055,
+   0.075616
   ],
   "Lean v2 range score lower by": [
-   0.0135,
-   -0.0467,
-   0.0723
+   0.013518,
+   -0.046708,
+   0.072254
   ]
  },
  "asked 10 at a time (60 posts)": {
   "Lean v2": {
-   "log MAE": 0.691,
-   "median miss, times": 1.5874,
-   "median actual / forecast": 0.8574,
+   "log MAE": 0.690965,
+   "median miss, times": 1.587432,
+   "median actual / forecast": 0.857374,
    "80% range held": 0.8,
-   "average width (log)": 2.4517,
-   "typical width, high / low": 11.5594,
-   "range score, lower is better": 3.7821
+   "average width (log)": 2.451723,
+   "typical width, high / low": 11.55943,
+   "range score, lower is better": 3.782054
   },
   "gemini-3.8-flash": {
-   "log MAE": 0.7524,
-   "median miss, times": 1.7119,
-   "median actual / forecast": 0.7486,
-   "80% range held": 0.7667,
-   "average width (log)": 2.0976,
-   "typical width, high / low": 7.8174,
-   "range score, lower is better": 3.6163
+   "log MAE": 0.752356,
+   "median miss, times": 1.711921,
+   "median actual / forecast": 0.748605,
+   "80% range held": 0.766667,
+   "average width (log)": 2.097641,
+   "typical width, high / low": 7.81736,
+   "range score, lower is better": 3.616339
   },
   "usual views": {
-   "log MAE": 0.8301,
-   "median miss, times": 1.7728,
-   "median actual / forecast": 0.6652
+   "log MAE": 0.830097,
+   "median miss, times": 1.772789,
+   "median actual / forecast": 0.665195
   },
+  "closer on": {
+   "Lean v2": 36,
+   "gemini-3.8-flash": 24
+  },
+  "paired p-value": 0.061497,
   "Lean v2 error lower by": [
-   0.0816,
-   -0.0,
-   0.1761
+   0.081598,
+   -3.4e-05,
+   0.176054
   ],
   "Lean v2 range score lower by": [
-   -0.0458,
-   -0.1514,
-   0.0384
+   -0.045824,
+   -0.151408,
+   0.038434
   ]
  },
  "asked 15 at a time (75 posts)": {
   "Lean v2": {
-   "log MAE": 0.6672,
-   "median miss, times": 1.7615,
-   "median actual / forecast": 1.0747,
-   "80% range held": 0.8533,
-   "average width (log)": 2.3119,
-   "typical width, high / low": 9.171,
-   "range score, lower is better": 2.9313
+   "log MAE": 0.667219,
+   "median miss, times": 1.761465,
+   "median actual / forecast": 1.074665,
+   "80% range held": 0.853333,
+   "average width (log)": 2.311866,
+   "typical width, high / low": 9.171043,
+   "range score, lower is better": 2.931338
   },
   "gemini-3.8-flash": {
-   "log MAE": 0.6778,
-   "median miss, times": 1.7633,
-   "median actual / forecast": 0.952,
+   "log MAE": 0.677756,
+   "median miss, times": 1.763276,
+   "median actual / forecast": 0.95198,
    "80% range held": 0.76,
-   "average width (log)": 1.9631,
-   "typical width, high / low": 6.7188,
-   "range score, lower is better": 3.0496
+   "average width (log)": 1.963133,
+   "typical width, high / low": 6.71875,
+   "range score, lower is better": 3.049613
   },
   "usual views": {
-   "log MAE": 0.7155,
-   "median miss, times": 1.7006,
-   "median actual / forecast": 0.8584
+   "log MAE": 0.715528,
+   "median miss, times": 1.700575,
+   "median actual / forecast": 0.85837
   },
+  "closer on": {
+   "Lean v2": 37,
+   "gemini-3.8-flash": 38
+  },
+  "paired p-value": 0.768562,
   "Lean v2 error lower by": [
-   0.0155,
-   -0.0938,
-   0.1144
+   0.015547,
+   -0.093798,
+   0.114443
   ],
   "Lean v2 range score lower by": [
-   0.0388,
-   -0.0776,
-   0.1476
+   0.038783,
+   -0.077608,
+   0.147575
   ]
  },
  "asked 30 at a time (120 posts)": {
   "Lean v2": {
-   "log MAE": 0.7216,
-   "median miss, times": 1.7,
-   "median actual / forecast": 1.1797,
-   "80% range held": 0.8833,
-   "average width (log)": 2.3679,
-   "typical width, high / low": 9.6069,
-   "range score, lower is better": 3.4849
+   "log MAE": 0.721648,
+   "median miss, times": 1.699985,
+   "median actual / forecast": 1.179664,
+   "80% range held": 0.883333,
+   "average width (log)": 2.367904,
+   "typical width, high / low": 9.606867,
+   "range score, lower is better": 3.484866
   },
   "gemini-3.8-flash": {
-   "log MAE": 0.7262,
-   "median miss, times": 1.5804,
-   "median actual / forecast": 0.9709,
+   "log MAE": 0.726217,
+   "median miss, times": 1.580401,
+   "median actual / forecast": 0.970942,
    "80% range held": 0.775,
-   "average width (log)": 2.0042,
-   "typical width, high / low": 6.2775,
-   "range score, lower is better": 3.5926
+   "average width (log)": 2.004246,
+   "typical width, high / low": 6.277532,
+   "range score, lower is better": 3.592577
   },
   "usual views": {
-   "log MAE": 0.6996,
-   "median miss, times": 1.5875,
-   "median actual / forecast": 1.0157
+   "log MAE": 0.69962,
+   "median miss, times": 1.587487,
+   "median actual / forecast": 1.01574
   },
+  "closer on": {
+   "Lean v2": 56,
+   "gemini-3.8-flash": 64
+  },
+  "paired p-value": 0.868307,
   "Lean v2 error lower by": [
-   0.0063,
-   -0.068,
-   0.0755
+   0.006291,
+   -0.067988,
+   0.075482
   ],
   "Lean v2 range score lower by": [
-   0.03,
-   -0.0642,
-   0.1198
+   0.029982,
+   -0.064201,
+   0.119831
   ]
  },
  "verdict on error": "too close to call",

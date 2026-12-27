@@ -23,7 +23,7 @@ It forecasts one thing: the views of a creator's next paid post, with a range.
 
 1. **Start from normal:** the middle of the creator's last 20 posts.
 2. **Forecast the distance from normal.** Two LightGBM forecasts are averaged. They read 96 facts, all known on the planning day: how recent posts did, how steady they are, how past ads did, growth, topics and gaps between posts.
-3. **Forecast our own error.** A third LightGBM model sizes the range for each creator.
+3. **Forecast our own error.** A third LightGBM model sizes the range for each creator. Conformal calibration on ads from the second half of 2018 then sets how wide 80% must be.
 4. **Never use the video being bought.** Its title, topic, length and exact date do not exist yet. The model is told only what a buyer already knows: that it is an ad, the planned month and how many weeks away it is.
 
 | Data | Used for |
@@ -33,7 +33,7 @@ It forecasts one thing: the views of a creator's next paid post, with a range.
 | 40,856 paid posts, 2019 | Checking while we built it |
 | 7,967 paid posts, 2019, by 1,754 other creators | The locked test |
 
-LightGBM, CatBoost, a linear model and a neural network came within 1.4% of each other, so we kept the simplest.
+LightGBM, CatBoost, a Huber regression and a neural network came within 1.4% of each other, so we kept the simplest.
 
 ## How a promise is made
 

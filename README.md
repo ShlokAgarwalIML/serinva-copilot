@@ -11,7 +11,9 @@ By team Velora for EnCode 2027 (IIT Guwahati), Live2.ai problem "Spend It Right"
 | Live app | [serinva.vercel.app](https://serinva.vercel.app) |
 | Report, five pages | [docs/report.pdf](docs/report.pdf): data, model, test results, limits |
 | System design | [docs/system-design.md](docs/system-design.md) |
+| Headline numbers in one file | [final_numbers.json](final_numbers.json) |
 | Every result we quote | [results/](results) |
+| Working record of our decisions | [design.md](design.md) |
 
 ## Does it work?
 
@@ -19,7 +21,7 @@ We tested on 1,754 creators the model had never trained on: 7,967 paid posts fro
 
 | The brief asks | Result | 95% interval |
 |---|---|---|
-| Does it beat a simple average on later posts? | Error **7.3% lower** than the creator's usual views | 5.4 to 9.1% |
+| Does it beat a simple average on later posts? | Error **7.3% lower** than the creator's usual views (mean absolute error on log views) | 5.4 to 9.1% |
 | | 11.1% lower than the average of their last five posts | 8.9 to 13.2% |
 | Does it beat an AI's guess? | **Too close to call.** Our error was 2.7% lower on 255 posts. See the note below | 2.4% higher to 7.6% lower |
 | Is an 80% range right 80% of the time? | **81.9%** | |
@@ -40,7 +42,17 @@ We tested on 1,754 creators the model had never trained on: 7,967 paid posts fro
 - These creators were a **second look**. Our first version had been scored on them once. We wrote the [pass marks](results/v2_pass_marks.md) first, then ran the new version one time.
 - Our first version had seen the title, topic and exact date of the video being bought. A real buyer cannot know those, so we removed them. Its lead over usual views fell from 7.8% to 6.7%. We rebuilt the model without them, and it reached 7.3%.
 - The live app uses the same forecasts with a wider planner, for any product and budget. That planner has its own test: 95% of 5,832 plans kept their promise, on creators whose earlier posts were in the training data.
-- **The AI's guess is a tie.** We gave Google's `gemini-3.8-flash` the past facts our first version used, including the posting day and format, which our final model never sees. We planned 300 posts. The free service answered 255 before its daily limit, and we stopped there before looking at any score. Our 80% range held 85.5% of the time and the AI's 76.9%, but ours was wider, so ranges are a tie too ([results](results/test2_lean_v2.json), [every answer](results/test2_gemini_raw.jsonl)). An earlier try with another AI on 120 posts was also a tie. We did not test plans built from an AI's guesses.
+- **The AI's guess is level with ours.** Planned 300 posts; locked at 255 sequential posts after free-tier API overload (503s) exhausted daily quotas; zero cherry-picking. The answers came in question order from 15 saved requests to one model. We chose to stop there rather than wait another day, before anyone had seen a score.
+
+  | 255 posts | Lean v2 | `gemini-3.8-flash` |
+  |---|---|---|
+  | Average error (log MAE) | 0.698 | 0.718 |
+  | Closer to the real views | 129 posts | 126 posts |
+  | 80% range held | 85.5% | 76.9% |
+  | Average range width (log) | 2.37 | 2.01 |
+  | Range score, lower is better | 3.39 | 3.44 |
+
+  Our error was 2.7% lower, with a 95% range from 2.4% higher to 7.6% lower (paired p = 0.27). Our ranges held more often because they were wider, so ranges are level too. The AI was given the facts our first version used, including the posting day and format, which Lean v2 never sees. An earlier try with another AI on 120 posts was also level. We did not test plans built from an AI's guesses. ([scores](results/test2_lean_v2.json), [every answer](results/test2_gemini_raw.jsonl))
 - **The 12.7% is uneven.** We split it by price rule on the creators used while building. The gain was 2 to 3% under three rules and 56% when price follows usual views ([results](results/v2_by_price.json)). Expect the small figure unless creators charge by their usual views.
 - For paid posts by likely Indian creators, there is too little data to show a gain.
 
@@ -49,7 +61,7 @@ We tested on 1,754 creators the model had never trained on: 7,967 paid posts fro
 1. **Say it in plain words.** "Our new sunscreen for college students. We have ₹10,00,000." It asks only for what is missing.
 2. **Push back.** "Why not C5268?" tries that creator for real and shows what the promise becomes. "Cut to ₹6 lakh" shows what you gave up.
 3. **Enter real prices.** Type a creator's quote and it answers: take it, counter it, or walk away.
-4. **Set the client's rules**, or test your own shortlist against ours.
+4. **Set the client's rules.** Or use **Your own shortlist**: type an Indian Reels or YouTube creator's price and recent views, and it shows where the risk sits. No scraping.
 5. **Approve.** A quarter is paid first. The rest waits for a clear ad label, seven days live and confirmed views.
 6. **Hand it over.** Slides with speaker notes, a PowerPoint file, draft messages to creators, and a share poster.
 7. **Check it.** See what those creators' next posts really got. "Show me a miss" opens a plan that failed.

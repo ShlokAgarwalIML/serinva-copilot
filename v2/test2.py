@@ -58,6 +58,10 @@ def main():
         a, b = (np.abs(y[k] - M[n][k][:, 1]) for n in ("Lean v2", THEM))
         i = np.random.default_rng(0).integers(0, len(a), (5000, len(a)))
         s = 1 - a[i].mean(1) / b[i].mean(1)
+        d = a - b
+        flips = np.random.default_rng(1).choice([-1., 1.], (20000, len(d))) @ d
+        out["closer on"] = {"Lean v2": int((d < 0).sum()), THEM: int((d > 0).sum())}
+        out["paired p-value"] = (1 + (np.abs(flips) >= abs(d.sum()) - 1e-9).sum()) / 20001      # sign-flip test on the error differences
         out["Lean v2 error lower by"] = [1 - a.mean() / b.mean(), *np.quantile(s, [.025, .975])]
         q = [M[n][k][:, 2] - M[n][k][:, 0] + 10 * (np.maximum(M[n][k][:, 0] - y[k], 0) + np.maximum(y[k] - M[n][k][:, 2], 0)) for n in ("Lean v2", THEM)]
         out["Lean v2 range score lower by"] = [1 - q[0].mean() / q[1].mean(), *np.quantile(1 - q[0][i].mean(1) / q[1][i].mean(1), [.025, .975])]
@@ -69,7 +73,7 @@ def main():
         out["verdict on error"] = "Lean v2 wins" if lo > 0 else "Gemini wins" if hi < 0 else "too close to call"
         lo, hi = x["Lean v2 range score lower by"][1:]
         out["verdict on ranges"] = "Lean v2 wins" if lo > 0 else "Gemini wins" if hi < 0 else "too close to call"
-    out = json.loads(json.dumps(out, default=float), parse_float=lambda v: round(float(v), 4))
+    out = json.loads(json.dumps(out, default=float), parse_float=lambda v: round(float(v), 6))
     (DATA.parent / f"results/test2_lean_v2{'_' + t.MODEL if len(sys.argv) > 1 else ''}.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

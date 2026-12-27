@@ -1,0 +1,111 @@
+{
+ "locked_on": "2026-12-27",
+ "model": "Lean v2, frozen",
+ "locked_test": {
+  "source": "results/v2_locked.json",
+  "note": "A second look: an earlier version was scored on these creators once.",
+  "ads": 7967,
+  "creators": 1754,
+  "campaigns": 560,
+  "error_metric": "mean absolute error on log views, each creator weighted equally",
+  "log_mae": 0.7464351630338326,
+  "error_cut_vs_usual_views": [
+   0.07286620627864737,
+   0.05421138051047145,
+   0.0908722260394071
+  ],
+  "error_cut_vs_last_5_posts": [
+   0.1106664626951841,
+   0.08902264705140557,
+   0.1319108233788546
+  ],
+  "range_80_held": 0.8190499388581087,
+  "promise_kept": [
+   0.9178571428571428,
+   0.8903225806451613,
+   0.954248366013072
+  ],
+  "promise_kept_by_price_rule": {
+   "price follows usual views": 0.9857142857142858,
+   "price follows followers": 0.8928571428571429,
+   "big names discounted": 0.9142857142857143,
+   "big names at a premium": 0.8785714285714286
+  }
+ },
+ "test_2_ai_guess": {
+  "source": "results/test2_lean_v2.json",
+  "disclosure": "Planned 300 posts; locked at 255 sequential posts after free-tier API overload (503s) exhausted daily quotas; zero cherry-picking. The answers came in question order from 15 saved requests to one model. We chose to stop there rather than wait another day, before anyone had seen a score.",
+  "rival": "gemini-3.8-flash",
+  "posts_planned": 300,
+  "posts_scored": 255,
+  "verdict": "level",
+  "log_mae": {
+   "Lean v2": 0.69842,
+   "gemini-3.8-flash": 0.718114,
+   "usual views": 0.734999
+  },
+  "lean_v2_error_lower_by_with_95pct_interval": [
+   0.027425,
+   -0.024055,
+   0.075616
+  ],
+  "paired_p_value": 0.272936,
+  "closer_on": {
+   "Lean v2": 129,
+   "gemini-3.8-flash": 126
+  },
+  "range_80_held": {
+   "Lean v2": 0.854902,
+   "gemini-3.8-flash": 0.768627
+  },
+  "average_range_width_log": {
+   "Lean v2": 2.371144,
+   "gemini-3.8-flash": 2.014129
+  },
+  "range_score_lower_is_better": {
+   "Lean v2": 3.39199,
+   "gemini-3.8-flash": 3.438473
+  }
+ },
+ "forecasts_against_planning_on_usual_views": {
+  "source": "results/v2_by_price.json",
+  "set": "creators used while building",
+  "views_multiple_with_95pct_interval": {
+   "all": [
+    1.1375,
+    1.0945,
+    1.1761
+   ],
+   "big names at a premium": [
+    1.0291,
+    1.0096,
+    1.0511
+   ],
+   "big names discounted": [
+    1.02,
+    1.0104,
+    1.0282
+   ],
+   "price follows followers": [
+    1.02,
+    1.0075,
+    1.0299
+   ],
+   "price follows usual views": [
+    1.5638,
+    1.3791,
+    1.7618
+   ]
+  }
+ },
+ "live_planner_2019": {
+  "source": "results/v2_universal_2019.json",
+  "note": "Creators' earlier posts were in the training data, so weaker proof than the locked test.",
+  "plans": 5832,
+  "floor held": [
+   0.9525034293552812,
+   0.9138007054673721,
+   0.9726851851851852
+  ]
+ }
+}
