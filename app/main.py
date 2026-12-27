@@ -17,7 +17,8 @@ from .planner import lean
 HERE = Path(__file__).resolve().parent
 WEEKS, _, K = market.data()
 LIMIT, FIRST_WEEK = 500, 17995
-FILES = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"), "/app.js": ("app.js", "text/javascript"), "/silk.js": ("silk.js", "text/javascript"), "/deck.js": ("deck.js", "text/javascript"), "/icon.svg": ("icon.svg", "image/svg+xml")}
+FILES = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"), "/app.js": ("app.js", "text/javascript"), "/silk.js": ("silk.js", "text/javascript"), "/deck.js": ("deck.js", "text/javascript"), "/icon.svg": ("icon.svg", "image/svg+xml"),
+         "/site.webmanifest": ("site.webmanifest", "application/manifest+json"), "/share.jpg": ("share.jpg", "image/jpeg"), **{f"/{n}.png": (f"{n}.png", "image/png") for n in ("apple-touch-icon", "icon-192", "icon-512", "icon-mask")}}
 SAFE = {"Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
                                    "img-src 'self' data: blob:; media-src blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-cache"}

@@ -335,11 +335,14 @@ def test_over_http():
         c = http.client.HTTPConnection(*server.server_address)
         c.request(method, path, body, headers)
         r = c.getresponse()
-        return r.status, r.read().decode(), r.headers
+        return r.status, r.read().decode(errors="replace"), r.headers
     try:
         for path in main.FILES:
             assert go("GET", path)[0] == 200
         assert "default-src 'self'" in go("GET", "/")[2]["Content-Security-Policy"]
+        page, home = go("GET", "/")[1], json.loads(go("GET", "/site.webmanifest")[1])          # the home-screen icons and the WhatsApp picture must really open
+        for path in [i["src"] for i in home["icons"]] + re.findall(r'og:image" content="https://serinva.vercel.app([^"]+)', page) + re.findall(r'apple-touch-icon" href="([^"]+)', page):
+            assert go("GET", path)[0] == 200 and go("GET", path)[2]["Content-Type"].startswith("image/")
         for path in ("/data/pool.json", "/data/topics.npz", "/../.env", "/.env", "/app/main.py"):
             assert go("GET", path)[0] == 404
         for body in ("{", "\xff", "[]", "x" * 20_001):
