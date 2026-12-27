@@ -92,3 +92,27 @@ def test_pool_is_large_and_anonymous():
     assert all(float(f"{u:.2g}") == u for w in raw for c in ("usual", "subs") for u in w[c])
     z = np.load(DATA / "topics.npz")
     assert len(z["prof"]) == sum(len(w["id"]) for w in raw) and not {"pewdiepie", "shane", "ksi", "morgz", "halsey", "aaron", "kendall", "drake", "trump", "brooks", "reina", "scrooge", "apple"} & set(z["words"].tolist())
+
+
+@pytest.mark.parametrize("text, no", [("A betting app, ₹10 lakh", "banned"), ("Online rummy, ₹10 lakh", "banned"), ("Fantasy cricket app ₹20 lakh", "banned"), ("A cigarette brand ₹5 lakh", "banned"), ("A vape brand ₹5 lakh", "banned"),
+                                      ("Plumber near Andheri, ₹50,000", "local"), ("Electrician in Pune, ₹30,000", "local"),
+                                      ("We are betting big on our new shampoo, ₹10 lakh", None), ("An app to quit smoking cigarettes, ₹5 lakh", None), ("Shampoo, no gambling creators, ₹5 lakh", None), ("Sweets near Diwali, ₹10 lakh", None),
+                                      ("A home services app for plumbers and electricians across India, ₹20 lakh", None), ("A casino in Las Vegas, $50,000", None)])
+def test_banned_ads_and_local_services(text, no, monkeypatch):
+    from app import desk
+    monkeypatch.setattr(desk.reader, "read", lambda *a: None)
+    got = desk.refused(desk.start(text))
+    assert (got and got[0]) == no
+
+
+def test_a_dollar_plan_cannot_slip_into_rupees(monkeypatch):
+    from app import main, desk
+    monkeypatch.setattr(desk.reader, "read", lambda *a: None)
+    a = main.reply({"do": "start", "week": main.FIRST_WEEK, "text": "A poker video game, $20,000"})
+    b = main.reply({"do": "say", "week": main.FIRST_WEEK, "text": "make the budget ₹20 lakh", "state": a["state"]})
+    assert "bans" in b["reply"] and b["state"]["cur"] == "$"
+
+
+@pytest.mark.parametrize("text, product", [("Mobile battle royale game, ₹1 crore", "video game"), ("A gaming phone, ₹1 crore", "smartphone"), ("Contact lenses, ₹6 lakh", "make-up"), ("A camera lens, ₹6 lakh", "camera"), ("Spoken English app, ₹5 lakh", "course or exam help")])
+def test_look_alike_words_reach_the_right_product(text, product):
+    assert brief.read(text, data()[1])["product"] == product

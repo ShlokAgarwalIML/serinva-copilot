@@ -20,15 +20,15 @@ PRODUCTS = (
     ("children's product", r"\bkids?\b|\bchild(?:ren)?\b", P(parenting=1, home=.5), {"gaming"}, "adults"),      # parents buy, so parents are who we reach
     ("films and streaming", r"streaming (?:service|platform|app)|\bott\b|\bmovies?\b|\bfilms?\b|web series|tv show", P(film=1, entertainment=.8, comedy=.7), {"kids"}, "everyone"),
     ("personal finance", r"crypto|bitcoin|financ|mutual fund|invest|\bbank|\bloans?\b|credit card|insurance|\btax\b|savings?\b|trading|demat|\bupi\b|wallet|budgeting", P(money=1, career=.75), {"gaming"}, "adults"),
-    ("smartphone", r"smart ?phone|\bphones?\b|\bmobile\b(?! app)|iphone|android", P(phones=1, tech=.9, photo=.6, software=.55), {"gaming"}, "everyone"),
+    ("smartphone", r"smart ?phone|\bphones?\b|\bmobile\b(?! app|.*\bgames?\b)|iphone|android", P(phones=1, tech=.9, photo=.6, software=.55), {"gaming"}, "everyone"),
     ("computer or gadget", r"laptop|computer|ear ?buds?|headphone|smart ?watch|gadget|charger|power ?bank|\btv\b|tablet|speaker|router|keyboard", P(tech=1, phones=.9, software=.6, photo=.6, gaming=.4), set(), "everyone"),
-    ("camera", r"camera|\blens\b|tripod|drone", P(photo=1, tech=.7, travel=.6, phones=.5), {"gaming"}, "everyone"),
+    ("camera", r"camera|(?<!contact )\blens\b|tripod|drone", P(photo=1, tech=.7, travel=.6, phones=.5), {"gaming"}, "everyone"),
     ("video game", r"\bgam(?:e|es|ing)\b|console|esports|controller", P(gaming=1, entertainment=.4), set(), "everyone"),
     ("stationery", r"stationery|notebook|\bpens?\b|pencil|planner|highlighter|diary", P(study=1, art=.65, books=.6, diy=.5, language=.5, career=.4, lifestyle=.4), {"gaming"}, "students"),
-    ("course or exam help", r"\bcours(?:e|es)\b|coaching|\bexams?\b|ed-?tech|learning|tuition|\bschool\b(?! bag)|test prep", P(study=1, language=.8, science=.7, career=.7, books=.6, software=.5), {"gaming"}, "students"),
+    ("course or exam help", r"\bcours(?:e|es)\b|spoken english|language app|coaching|\bexams?\b|ed-?tech|learning|tuition|\bschool\b(?! bag)|test prep", P(study=1, language=.8, science=.7, career=.7, books=.6, software=.5), {"gaming"}, "students"),
     ("books", r"\bbooks?\b|novel|audiobook|\be-?reader", P(books=1, study=.6, art=.4), {"gaming"}, "everyone"),
     ("sun and skin care", r"sun ?screen|\bspf\b|skin ?care|face ?wash|serum|moisturi[sz]er|\bacne\b", P(beauty=1, hair=.6, fashion=.55, lifestyle=.55, health=.5), {"gaming"}, "everyone"),
-    ("make-up", r"make-?up|lipstick|kajal|mascara|beauty|cosmetic|nail polish|perfume|deodorant", P(beauty=1, hair=.65, fashion=.65, lifestyle=.5), {"gaming"}, "everyone"),
+    ("make-up", r"make-?up|contact lens(?:es)?|lipstick|kajal|mascara|beauty|cosmetic|nail polish|perfume|deodorant", P(beauty=1, hair=.65, fashion=.65, lifestyle=.5), {"gaming"}, "everyone"),
     ("hair care", r"shampoo|\bhair|conditioner", P(hair=1, beauty=.75, fashion=.45, lifestyle=.45), {"gaming"}, "everyone"),
     ("fashion", r"saree|kurta|sneaker|\bshoes?\b|t-?shirt|fashion|cloth(?:es|ing)|jewell?ery|handbag|\bbags?\b|\bwatch(?:es)?\b|\bjeans\b|lingerie|apparel", P(fashion=1, beauty=.65, lifestyle=.6, hair=.5), {"gaming"}, "everyone"),
     ("fitness", r"protein|\bgym\b|fitness|yoga|supplement|whey|treadmill|dumbbell", P(fitness=1, health=.8, sports=.5, food=.4), {"gaming"}, "everyone"),
@@ -46,10 +46,22 @@ PRODUCTS = (
 _NATIONAL = re.compile(r"across india|pan.?india|nation(?:al|wide)|all over|online|d2c|\bships?\b|deliver(?:s|y|ing)? (?:across|anywhere|all)|\bchain\b|\bbrand\b|e-?commerce|\bapp\b", re.I)
 _LOCAL = re.compile(r"neighbou?rhood|\blocal(?:ity)?\b|near (?:me|by)|nearby|\bcolony\b|single (?:shop|store|outlet|location)|(?:one|only) (?:shop|store|outlet|location|branch)|corner (?:shop|store)|\bkirana\b|my (?:shop|store|salon|clinic|cafe|café|restaurant|bakery|gym)|walk-?ins?", re.I)
 _ONE_PLACE = re.compile(r"\b(?:bakery|salon|clinic|dentist|caf[eé]|restaurant|dhaba|boutique|play ?school|tuition cent(?:re|er)|showroom|hardware store|car wash|parlou?r|photography studio|banquet hall|garage)\b", re.I)      # one place unless the brief says otherwise
+_SERVICE = re.compile(r"\b(?:plumb(?:er|ers|ing)|electricians?|carpenters?|pest control|packers (?:and|&) movers|laundry service|dry clean(?:er|ers|ing)|tailors?|cater(?:er|ers|ing)|home tutors?|driving school|mechanic|(?:car|bike|ac|phone|mobile|laptop) (?:repairs?|servicing))\b", re.I)
+_NEAR = re.compile(r"\b[Nn]ear (?!Diwali|Holi|Christmas|Eid|Navratri|Durga|New Year|Valentine|January|February|March|April|May|June|July|August|September|October|November|December)[A-Z]")      # "near Andheri"
+# advertising these is a crime in India: Online Gaming Act 2025 s.6, COTPA 2003 s.5, e-cigarettes Act 2019 s.4
+_BANNED = (("real-money games", re.compile(r"\b(?:sports?|online|cricket|football|ipl) betting\b|\bbetting (?:apps?|sites?|websites?|platforms?|compan(?:y|ies)|games?|brands?|exchange)\b|\bbookmakers?\b|\bgambling\b|\bcasinos?\b|\brummy\b|\bpoker\b|teen ?patti|\bsatta\b|fantasy (?:sports?|cricket|football|league)|real.money (?:gam|app)|\bcash games?\b", re.I)),
+           ("tobacco", re.compile(r"\btobacco\b|cigarettes?\b(?! lighter)|\bcigars?\b|\bbidis?\b|\bgutk?ha\b|\bkhaini\b", re.I)),
+           ("vapes", re.compile(r"\bvap(?:e|es|ing)\b|e-?cigarettes?\b", re.I)))
+_AGAINST = re.compile(r"\b(?:quit|stop|leave|anti|against|avoid|no|not|without|never|awareness|de-?addiction)\b|tobacco.free|smoke.free", re.I)      # "quit smoking app", "no casino creators"
 _TRADE = re.compile(r"industrial|machinery|\bcnc\b|\blathe\b|boilers?\b|\bpumps?\b.*(?:plant|factory)|hydraulic|wholesale|bulk (?:supply|orders?)|\boem\b|\bb2b\b|\btender\b|excavator|forklift|steel (?:pipes?|coils?)|raw materials?|conveyor|procurement|\benterprise\b|(?:for|to) (?:hr|factories|hospitals|manufacturers|distributors|retailers|law firms)\b|chemical (?:plant|supply)", re.I)
 _COMMON = set("a an and are as at be budget brand brands buy campaign creators creator for from i in is it lakh lakhs crore crores launch launching my need new of on our people product products promote promoting "
               "sell selling students college adults young kids users india indian the to views want we with who youtube youtubers influencer influencers marketing company best good make get online app apps month "
               "something anything thing things stuff exciting amazing awesome great cool fun nice big more most know everyone everybody anyone help me us spend idea startup business next very really".split())
+
+
+def banned(text):
+    """What Indian law forbids anyone to advertise, if this brief sells it, or None."""
+    return None if _AGAINST.search(text) else next((name for name, r in _BANNED if r.search(text)), None)
 
 
 def unsuited(text):
@@ -57,7 +69,7 @@ def unsuited(text):
     if _TRADE.search(text):
         return "trade", ("This sells to a small number of business buyers, not to the public. YouTube creators charge for a mass audience, and almost none of those viewers buy this. "
                          "Trade shows, trade publications and direct outreach to buyers would use the money better.")
-    if not _NATIONAL.search(text) and (_LOCAL.search(text) or _ONE_PLACE.search(text)):
+    if not _NATIONAL.search(text) and any(r.search(text) for r in (_LOCAL, _ONE_PLACE, _SERVICE, _NEAR)):
         return "local", ("This serves one area, but a YouTube creator's viewers are spread across the country and beyond, so nearly all of the money would reach people who cannot visit. "
                          "Local search listings, area-targeted ads and neighbourhood groups suit it better. If you deliver nationally, tell me and I will plan it.")
     return None

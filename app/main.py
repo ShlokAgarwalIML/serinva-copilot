@@ -257,8 +257,8 @@ def reply(q):
         s |= {"asked": None}
         no, money = desk.refused(s), s["budget"] and s["budget"] * desk.rate(s)
         if no:
-            return {"state": s, "refused": {"goal": s["goal"], "left": cash(money, s["cur"]) if money else "", "kind": no[0], "why": {"local": "A creator’s viewers live everywhere, and only people near you can visit.", "trade": "A handful of business buyers decide this, and creators charge you for a crowd."}[no[0]],
-                                            "instead": {"local": "Local search listings and area-targeted ads fit this better. If you deliver nationally, tell me and I’ll plan it.", "trade": "Trade shows and direct outreach fit this better."}[no[0]]}}
+            return {"state": s, "refused": {"goal": s["goal"], "left": cash(money, s["cur"]) if money else "", "kind": no[0], "why": {"local": "A creator’s viewers live everywhere, and only people near you can visit.", "trade": "A handful of business buyers decide this, and creators charge you for a crowd.", "banned": no[1]}[no[0]],
+                                            "instead": {"local": "Local search listings and area-targeted ads fit this better. If you deliver nationally, tell me and I’ll plan it.", "trade": "Trade shows and direct outreach fit this better.", "banned": "The brand and the creator could both be prosecuted, so I won’t plan it."}[no[0]]}}
         if money > desk.MOST_MONEY:
             raise Bad("That budget is larger than I can plan for.")
         p = desk.make(s, day)

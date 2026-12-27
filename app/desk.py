@@ -52,7 +52,16 @@ def _brief(text, product):
     return brief.read(text, market.data()[1], 1, product)
 
 
-known, refused = lambda s: bool(_brief(s["goal"], s["product"])["want"]), lambda s: _brief(s["goal"], s["product"])["refuse"]
+known = lambda s: bool(_brief(s["goal"], s["product"])["want"])
+
+
+def refused(s):
+    """(kind, reason) when the brief should not be planned, or None. A rupee budget means Indian law applies."""
+    no = s["cur"] == "₹" and brief.banned(s["goal"])
+    return ("banned", f"Indian law bans advertising {no}, and that covers creators too.") if no else _brief(s["goal"], s["product"])["refuse"]
+
+
+
 sure = lambda s: _brief(s["goal"], s["product"])["product"] not in (None, "unlisted")      # a product on our list; anything else is a guess, so Gemini is asked, and the guess stands if it cannot help
 rate = lambda s: CURRENCY[s["cur"]][0]
 held_back = lambda s: s["budget"] * rate(s) * (1 - s["rules"]["reserve"])
@@ -238,6 +247,8 @@ def follow_up(s, day, text, now, terms):
     """(state, plan, reply, plan before or None, trial plan or None). Our own reader first, Gemini only for what it cannot place."""
     cur, same = s["cur"], lambda said: (s, now, said, None, None)
     def change(new, said=None):
+        if no := refused(new):
+            return same(no[1] + " I kept the last plan.")
         p = make(new, day)
         if not p["lines"]:
             return same(tell(new, p) + " I kept the last plan.")
