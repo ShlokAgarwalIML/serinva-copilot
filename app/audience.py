@@ -24,7 +24,7 @@ UNSURE_CAP = .15     # an unclear audience gets at most this share of the budget
 _ADULTS_ONLY = re.compile(r"alcohol|whisk[e]?y|\bbeer\b|\bwine\b|\brum\b|vodka|\bgin\b|cigar|tobacco|vap(?:e|ing)|\bbetting\b|gambl|casino|rummy"
                           r"|condom|sexual|lingerie|dating app|adults? only|adult products?|18\s?\+|\bloans?\b|credit cards?", re.I)
 _LEGAL = re.compile(r"alcohol|whisk[e]?y|\bbeer\b|\bwine\b|\brum\b|vodka|\bgin\b|cigar|tobacco|vap(?:e|ing)|\bbetting\b|gambl|casino|rummy", re.I)
-_GROUPS = (("teens", r"teen(?:s|agers?)?\b|school (?:kids|students|children)|school (?:bags?|shoes|uniforms?)"), ("students", r"college|university|students?\b|gen ?z|young (?:adults?|people|crowd)"),
+_GROUPS = (("teens", r"teen(?:s|agers?)?\b|school (?:kids|students|children)|school (?:bags?|shoes|uniforms?)"), ("students", r"college|\buni\b|university|students?\b|gen ?z|young (?:adults?|people|crowd)"),
            ("adults", r"parents?\b|mothers?\b|m[uo]ms?\b|professionals?\b|working (?:women|men)|homeowners?|insurance|over [345]0"))
 
 

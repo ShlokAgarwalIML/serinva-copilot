@@ -79,6 +79,14 @@ def lines_of(p, cur, product):
     return out
 
 
+def money_terms(s, p, topic, who):
+    """How this plan's money moves, for the whole plan or one creator, with the same amounts the page shows."""
+    cur, product = s["cur"], desk.about(s)["product"]
+    L = [x for x in lines_of(p, cur, product) if who in (None, x["id"])]
+    up, waits = sum(x["up"] for x in L), [x for x in L if x["hold"]]
+    return gates.terms(topic, cur, product, cash(up, cur), cash(sum(x["spend"] for x in L) - up, cur), who, len(waits), sorted({h for x in waits for h in x["hold"]}))
+
+
 def shown(s, p, day, full=True):
     """Everything the page draws for one plan. full=False leaves out the parts only the report needs."""
     cur, B = s["cur"], s["budget"] * desk.rate(s)
@@ -300,7 +308,7 @@ def reply(q):
             else:
                 raise Bad("That price does not look right. Type a plain amount.")
         elif do == "say" and text:
-            s, p, said, before, trial = desk.follow_up(s, day, text, p)
+            s, p, said, before, trial = desk.follow_up(s, day, text, p, lambda topic, who: money_terms(s, p, topic, who))
         else:
             raise Bad("request")
         if before:

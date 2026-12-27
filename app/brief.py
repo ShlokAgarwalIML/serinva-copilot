@@ -63,6 +63,10 @@ def unsuited(text):
     return None
 
 
+# figures of speech that name the buyers or the budget, not the product: "uni kids", "wallet says 8 lakh", "we cooked up"
+_ASIDE = re.compile(r"\b(?:uni|university|college|campus|hostel|gen ?z) kids\b|\bwallet\b(?=\W*(?:says|has|holds|is|of)?\W*[₹$€£\d])|\bcook(?:ed|ing)? up\b|\bin the kitty\b", re.I)
+
+
 def placed(text, words):
     """(how well each subject suits an unlisted product, its place in topic space), from the words of the brief. None when nothing is recognised."""
     said = [w.strip("'") for w in re.findall(r"[a-z][a-z']{2,}", text.lower()) if w not in _COMMON]
@@ -82,11 +86,12 @@ def placed(text, words):
 def read(text, words, budget=None, product=None):
     b = {"goal": text, "budget": budget or read_budget(text), "product": None, "want": {}, "avoid": set(), "vec": None, "refuse": unsuited(text)}
     group, legal = product_audience(text)
-    known = next((p for p in PRODUCTS if p[0] == product or not product and re.search(p[1], text, re.I)), None)      # product: named earlier by the reader
+    said = _ASIDE.sub(" ", text)
+    known = next((p for p in PRODUCTS if p[0] == product or not product and re.search(p[1], said, re.I)), None)      # product: named earlier by the reader
     if known:
         b |= {"product": known[0], "want": known[2], "avoid": known[3]}
         group = known[4] if group == "everyone" else group
-    elif got := placed(text, words):
+    elif got := placed(said, words):
         b |= {"product": "unlisted", "want": got[0], "vec": got[1]}
     b["avoid"] = (set(b["avoid"]) | BLOCKED) - set(b["want"])
     return b | {"group": group, "legal": legal}

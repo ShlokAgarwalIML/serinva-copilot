@@ -1,4 +1,4 @@
-"""Test 2 for Lean v2: the same 300 locked ads Gemini forecast. Nothing is fitted, and v2.final is not run again. Usage: python -m v2.test2"""
+"""Test 2 for Lean v2: the same 300 locked ads Gemini forecast. Nothing is fitted, and v2.final is not run again. Usage: python -m v2.test2 [another model's name]"""
 import json
 import sys
 
@@ -13,7 +13,10 @@ from .score import load
 sys.path.insert(0, str(DATA.parent / "scripts"))
 import test2_llm_baseline as t                      # noqa: E402
 
-THEM = "Gemini Flash"
+if len(sys.argv) > 1:
+    t.MODEL = sys.argv[1]
+    t.RAW = t.ROOT / "results" / f"test2_raw_{t.MODEL}.jsonl"
+THEM = t.MODEL
 
 
 def rows():
@@ -33,7 +36,10 @@ def main():
     check_frozen()
     m = rows()
     p = pd.read_pickle(DATA / "v2/lean.pkl").predict(m)
-    done = {int(k): v for x in map(json.loads, t.RAW.read_text().splitlines()) for k, v in x["forecasts"].items()}
+    asked = [json.loads(x) for x in t.RAW.read_text().splitlines()]
+    assert {x["model"] for x in asked} == {t.MODEL}, "models are never mixed"
+    done = {int(k): v for x in asked for k, v in x["forecasts"].items()}
+    size = {int(k): len(x["forecasts"]) for x in asked for k in x["forecasts"]}
     assert sorted(done) == list(range(t.N)), f"only {len(done)} posts answered"
     y, g = m.y.to_numpy(float), np.log(np.array([done[i] for i in range(t.N)]))
     M = {"Lean v2": p[["lo", "mid", "hi"]].to_numpy(), THEM: g, "usual views": np.zeros((t.N, 3))}
@@ -54,14 +60,14 @@ def main():
         out["Lean v2 range score lower by"] = [1 - q[0].mean() / q[1].mean(), *np.quantile(1 - q[0][i].mean(1) / q[1][i].mean(1), [.025, .975])]
         return out
     at = np.arange(t.N)
-    out = {"label": "Another look at locked creators, nothing tuned", "model": t.MODEL, "all 300": table(at), "posts 0-59, asked 10 at a time": table(at[:60]), "posts 60-299, asked 30 at a time": table(at[60:])}
+    out = {"label": "Another look at locked creators, nothing tuned", "model": t.MODEL, "all 300": table(at), **({f"asked {n} at a time ({sum(v == n for v in size.values())} posts)": table(np.array([i for i in at if size[i] == n])) for n in sorted(set(size.values()))} if len(set(size.values())) > 1 else {})}
     for x in list(out.values())[2:3]:
         lo, hi = x["Lean v2 error lower by"][1:]
         out["verdict on error"] = "Lean v2 wins" if lo > 0 else "Gemini wins" if hi < 0 else "too close to call"
         lo, hi = x["Lean v2 range score lower by"][1:]
         out["verdict on ranges"] = "Lean v2 wins" if lo > 0 else "Gemini wins" if hi < 0 else "too close to call"
     out = json.loads(json.dumps(out, default=float), parse_float=lambda v: round(float(v), 4))
-    (DATA.parent / "results/test2_lean_v2.json").write_text(json.dumps(out, indent=1))
+    (DATA.parent / f"results/test2_lean_v2{'_' + t.MODEL if len(sys.argv) > 1 else ''}.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

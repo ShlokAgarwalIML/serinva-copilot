@@ -369,3 +369,48 @@ def test_a_brief_that_names_no_product_is_asked_about():
     for t in ("We are launching something new and exciting", "an amazing product, ₹5 lakh", "a fun new thing for everyone", "help me spend my money"[:13]):
         assert ask("start", text=t)["state"]["asked"] == "product", t
     assert "plan" in ask("start", text="Handmade candles, ₹5 lakh")
+
+
+def test_figures_of_speech_are_not_products(monkeypatch):
+    asked = []
+    monkeypatch.setattr(desk.reader, "read", lambda kind, text, facts="": asked.append(text))
+    kind = lambda t: desk.about(desk.start(t))["product"]
+    assert kind("Trying to get uni kids hooked on this fizzy kombucha thing we brew, wallet says 8 lakh tops") != "children's product" and asked      # a guess is checked with Gemini
+    assert kind("Retinol gunk, wallet 9 lakh") != "personal finance"
+    asked.clear()
+    assert kind("A bag for kids, ₹8 lakh") == "children's product" and kind("A wallet app, ₹9 lakh") == "personal finance" and not asked
+
+
+def test_payment_questions_are_answered_from_the_plan_and_change_nothing(monkeypatch):
+    def never(*a):
+        raise AssertionError("asked Gemini")
+    monkeypatch.setattr(desk.reader, "read", never)
+    for brief_ in ("A dating app, ₹10,00,000", "Skincare in the EU, €25,000", "A personal finance app, ₹50 lakh"):
+        out = ask("start", text=brief_)
+        plan, s = out["plan"], out["state"]
+        for q in ("Does everybody here get their whole fee on day one?", "Does everybody get their whole fee on day one?", "How does staged payment work?", "What happens if they miss?", "When do creators get paid?", "How do we handle disclosure?", "What if someone never posts?"):
+            r = ask("say", s, q)
+            assert r["state"] == s and r["plan"]["words"] == plan["words"] and "moved" not in r and plan["split"]["later"] in r["reply"], q
+            figures = set(re.findall(r"[₹€]\s?[\d,.]*\d", r["reply"]))
+            assert figures <= {plan["split"]["up"], plan["split"]["later"]}, q
+        paid = ask("say", s, "Does everybody get their whole fee on day one?")["reply"]
+        assert plan["split"]["up"] in paid and (not plan["audit"]["waiting"] or f"{plan['audit']['waiting']} creator" in paid) and plan["note"] in paid
+        one = plan["lines"][0]
+        assert one["first"] in (r := ask("say", s, f"Does {one['id']} get the full amount up front?")["reply"]) and one["later"] in r
+    assert gates.asked("Cut it to ₹6 lakh") is gates.asked("Will this pay off?") is gates.asked("Drop C2238") is None
+
+
+def test_clear_briefs_never_call_gemini(monkeypatch):
+    calls = []
+    monkeypatch.setattr(reader, "read", READ)
+    monkeypatch.setattr(reader, "_key", lambda: "k")
+    monkeypatch.setattr(reader, "_rest", 0.0)
+    monkeypatch.setattr(reader, "_call", lambda *a: calls.append(a) or {"product": "none"})
+    chips = re.findall(r'"([^"]*(?:₹|\\u20b9)[^"]*)"', re.search(r"TRY = \[(.*?)\]", (Path(main.__file__).parent / "static/app.js").read_text(), re.S)[1])
+    assert len(chips) == 3
+    for t in chips + ["A personal finance app, ₹50 lakh", "A single neighbourhood bakery, ₹40,000", "Skincare in the EU, €25,000", "Wireless headphones, ₹10 lakh", "A travel app, ₹3 lakh"]:
+        s = ask("start", text=t)["state"]
+        for q in ("Cut to ₹6 lakh", "What could go wrong?"):
+            if ask("start", text=t).get("plan"):
+                ask("say", s, q)
+    assert calls == []

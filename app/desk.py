@@ -38,7 +38,7 @@ def start(text):
     s = NEW | {"goal": text, "rules": rules.read(text) or rules.NONE}
     n, cur = read_money(VIEWS.sub("", text))
     s |= {"budget": n, "cur": cur or "₹"}
-    return s if known(s) or refused(s) else s | {"product": reader.read("goal", text)}
+    return s if sure(s) or refused(s) else s | {"product": reader.read("goal", text)}
 
 
 def about(s):
@@ -53,6 +53,7 @@ def _brief(text, product):
 
 
 known, refused = lambda s: bool(_brief(s["goal"], s["product"])["want"]), lambda s: _brief(s["goal"], s["product"])["refuse"]
+sure = lambda s: _brief(s["goal"], s["product"])["product"] not in (None, "unlisted")      # a product on our list; anything else is a guess, so Gemini is asked, and the guess stands if it cannot help
 rate = lambda s: CURRENCY[s["cur"]][0]
 held_back = lambda s: s["budget"] * rate(s) * (1 - s["rules"]["reserve"])
 round_to = lambda s, x: max(CURRENCY[s["cur"]][1], round(x / rate(s) / CURRENCY[s["cur"]][1]) * CURRENCY[s["cur"]][1]) * rate(s)
@@ -112,7 +113,7 @@ def answered(s, text):
     if not s["budget"]:
         n, cur = read_money(text)
         new |= {"budget": n, "cur": cur or s["cur"]}
-    return new if known(new) or refused(new) else new | {"product": reader.read("goal", text)}
+    return new if sure(new) or refused(new) else new | {"product": reader.read("goal", text)}
 
 
 # ---------- changes ----------
@@ -233,7 +234,7 @@ def kept(s, p):
     return " ".join(out)
 
 
-def follow_up(s, day, text, now):
+def follow_up(s, day, text, now, terms):
     """(state, plan, reply, plan before or None, trial plan or None). Our own reader first, Gemini only for what it cannot place."""
     cur, same = s["cur"], lambda said: (s, now, said, None, None)
     def change(new, said=None):
@@ -246,6 +247,8 @@ def follow_up(s, day, text, now):
     if got := read_quotes(text, s, day):
         new, p, said = quoted(s, day, got, now)
         return (new, p, said, now, None) if p["lines"] else same("At that price no plan is left, so I kept the last one.")
+    if (topic := gates.asked(text)) and money(text, cur)[0] is None and (named := {x.upper() for x in re.findall(r"\bC\d{3,4}\b", text, re.I)}) <= ids(now) and len(named) < 2:
+        return same(terms(topic, next(iter(named), None)))
     if m := VIEWS.search(text):
         target = float(m[1].replace(",", "")) * {"l": 1e5, "c": 1e7, "m": 1e6, "k": 1e3}.get((m[2] or " ")[0].lower(), 1)
         need = budget_for(s, day, target)
@@ -268,9 +271,11 @@ def follow_up(s, day, text, now):
     if kind == "unknown":
         got = reader.read("follow_up", text, facts(s, now))
         if got:
-            kind = got[0] if got[0] in ("risk", "approve", "cheaper", "why") or one else "question" if got[1] else "unknown"
+            kind = got[0] if got[0] in ("risk", "approve", "cheaper", "why", "payment") or one else "question" if got[1] else "unknown"
             if kind == "question" and got[1]:
                 return same(got[1])
+    if kind == "payment":
+        return same(terms("pay", None))
     if kind == "cheaper":
         return change(s | {"budget": float(f"{s['budget'] * .75:.2g}")})
     if kind == "why_not" and one:
