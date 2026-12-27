@@ -414,3 +414,15 @@ def test_clear_briefs_never_call_gemini(monkeypatch):
             if ask("start", text=t).get("plan"):
                 ask("say", s, q)
     assert calls == []
+
+
+def test_read_aloud_speaks_only_our_own_lines():
+    from app import voice
+    assert voice.spoken("₹1,49,750 for C2299, 92%") == "1 lakh 49 thousand 750 rupees for creator 22 99, 92 percent"
+    assert voice.spoken("₹2 crore and 9.9 lakh views") == "2 crore rupees and 9.9 lakh views"
+    s = ask("start", text=SUN)["state"]
+    lines = ask("pack", s)["questions"]
+    assert [ask("voice", s, n=0, part=k)["text"] for k in (0, 1)] == list(lines[0])
+    for bad in ({"n": 99, "part": 0}, {"n": -1, "part": 0}, {"n": 0, "part": 2}, {"n": True, "part": 0}, {"n": "0", "part": 0}, {}):
+        with pytest.raises(main.Bad):
+            ask("voice", s, **bad)

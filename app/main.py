@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import brief, deck, desk, gates, market, pack as packs, roster, rules
+from . import brief, deck, desk, gates, market, pack as packs, roster, rules, voice
 from .desk import tally
 from .language import CURRENCY, cash
 from .planner import lean
@@ -19,7 +19,7 @@ WEEKS, _, K = market.data()
 LIMIT, FIRST_WEEK = 500, 17995
 FILES = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"), "/app.js": ("app.js", "text/javascript"), "/silk.js": ("silk.js", "text/javascript"), "/deck.js": ("deck.js", "text/javascript"), "/icon.svg": ("icon.svg", "image/svg+xml")}
 SAFE = {"Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
-                                   "img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+                                   "img-src 'self' data: blob:; media-src blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-cache"}
 AGE = {"good": "Fits", "unclear": "Unclear"}
 AGES, JUMP = "Their YouTube Studio viewer-age report", "Their explanation for a sudden jump in followers"
@@ -285,6 +285,11 @@ def reply(q):
             return {"fair": cash(fair, s["cur"]), "most": cash(most, s["cur"]) if most else None}
         if do == "pack":
             return packs.build(s, shown(s, p, day), p, day)
+        if do == "voice":          # one question or answer, by its number, so nobody can make us speak other words
+            lines, i, part = packs.questions(s, shown(s, p, day)), q.get("n"), q.get("part")
+            if type(i) is not int or not 0 <= i < len(lines) or part not in (0, 1) or type(part) is not int:
+                raise Bad("question")
+            return {"text": lines[i][part]}
         if do == "deck":
             return deck.slides(s, shown(s, p, day), reveal(s, p, day) if s["approved"] and s["seen"] else None)
         if do == "rules":
@@ -345,7 +350,11 @@ class handler(BaseHTTPRequestHandler):
                 return self._send(200, deck.pptx(reply(q | {"do": "deck"})), "application/vnd.openxmlformats-officedocument.presentationml.presentation")
             if isinstance(q, dict) and q.get("do") == "zip":
                 return self._send(200, packs.zipped(reply(q | {"do": "pack"}), reply(q | {"do": "deck"})), "application/zip")
+            if isinstance(q, dict) and q.get("do") == "voice":
+                return self._send(200, voice.mp3(reply(q)["text"]), "audio/mpeg")
             code, out = 200, reply(q)
+        except OSError:
+            code, out = 503, {"error": "The voice is not available right now."}
         except (ValueError, RecursionError) as e:      # Bad, wrong length, wrong encoding and broken JSON are all kinds of ValueError
             code, out = 400, {"error": str(e) if type(e) is Bad and re.search(r"\s", str(e)) else "I could not read that request. Please start again."}
         self._send(code, json.dumps(out, ensure_ascii=False).encode(), "application/json")

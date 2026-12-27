@@ -11,7 +11,7 @@ let state = null, plan = null, base = null, real = null, asking = false, busy = 
 
 async function call(body) {
   const r = await fetch("/api", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ week: +$("week").value, state, ...body }) }).catch(() => { throw new Error("I can’t reach the server. Your plan is unchanged. Try again in a moment."); });
-  if ((body.do === "pptx" || body.do === "zip") && r.ok) return r.blob();
+  if (["pptx", "zip", "voice"].includes(body.do) && r.ok) return r.blob();
   const out = await r.json().catch(() => ({ error: "Something went wrong. Your plan is unchanged." })); if (!r.ok) throw new Error(out.error); return out;
 }
 async function run(work, fail) {
@@ -244,7 +244,7 @@ $("act").onclick = () => { if (plan.own) return details("own"); if (base) back()
   if (!state.approved) { const out = await approve(); return answer("Approved", `${out.reply} The promise is sealed as ${out.seal}. If anyone changes the plan, the seal changes too.`, [["See what happened", () => $("act").click(), "strong"], phone() && ["Share the promise", share], ["Open the team pack", kit], ["Present it", present]].filter(Boolean)); }
   await open(sealed);
 }, m => answer("That didn’t work", m)); };
-const present = () => { if (base) back(); run(async () => { const [d, k] = await Promise.all([call({ do: "deck" }), call({ do: "pack" })]); Deck.open(d, () => call({ do: "pptx" }), k.questions); }, m => answer("Present", m)); };
+const present = () => { if (base) back(); run(async () => { const [d, k] = await Promise.all([call({ do: "deck" }), call({ do: "pack" })]); Deck.open(d, () => call({ do: "pptx" }), k.questions, (n, part) => call({ do: "voice", n, part })); }, m => answer("Present", m)); };
 $("present").onclick = present; Deck.closed(() => { Silk.visible(true); scrolled(); });
 
 /* ---------- the team pack ---------- */

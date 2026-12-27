@@ -1,7 +1,7 @@
 "use strict";
 /* Shows the same slides that the server writes into the PowerPoint file. */
 const Deck = (() => {
-  const $ = id => document.getElementById(id), box = $("deck"); let D = null, at = 0, file = null, back = null, Q = [], ask = 0;
+  const $ = id => document.getElementById(id), box = $("deck"); let D = null, at = 0, file = null, speak = null, turn = 0, back = null, Q = [], ask = 0;
   const el = (tag, css, text) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (text != null) n.textContent = text; return n; };
   const svg = (tag, props) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in props) n.setAttribute(k, props[k]); return n; };
   function sheet(s) {
@@ -25,12 +25,23 @@ const Deck = (() => {
   }
   $("next").onclick = () => show(at + 1); $("prev").onclick = () => show(at - 1); $("deck-close").onclick = () => box.close();
   /* the boss's questions, one at a time */
-  const hush = () => window.speechSynthesis && speechSynthesis.cancel();
+  const sound = new Audio(), said = new Map(), label = t => $("drill-say").textContent = t;
+  const wav = new Uint8Array(1644).fill(128); wav.set(Uint8Array.from(atob("UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAAA="), c => c.charCodeAt(0)));          // a fifth of a second of silence
+  const quiet = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
+  const hush = () => { turn++; sound.pause(); label("Read aloud"); };
+  sound.onended = () => { if (sound.src !== quiet) label("Read aloud"); };
   function drill(k) { hush(); ask = (k + Q.length) % Q.length; $("drill").hidden = false; $("page").style.visibility = "hidden"; $("notes").hidden = true; $("notes-on").setAttribute("aria-pressed", false); $("drill-n").textContent = `Question ${ask + 1} of ${Q.length}`; $("drill-q").textContent = Q[ask][0]; $("drill-a").textContent = Q[ask][1]; $("drill-a").hidden = true; $("drill-go").textContent = "Show my answer"; $("drill-go").focus(); }
   const rest = () => { hush(); $("drill").hidden = true; $("page").style.visibility = ""; };
-  $("drill-on").onclick = () => $("drill").hidden ? drill(0) : rest(); $("drill-end").onclick = () => { rest(); $("next").focus(); }; $("drill-say").hidden = !window.speechSynthesis;
-  $("drill-go").onclick = () => { if ($("drill-a").hidden) { $("drill-a").hidden = false; $("drill-go").textContent = "Next question"; } else drill(ask + 1); };
-  $("drill-say").onclick = () => { hush(); const u = new SpeechSynthesisUtterance(($("drill-a").hidden ? Q[ask][0] : Q[ask][1]).replace(/₹([\d,]+)/g, "$1 rupees")); u.lang = "en-IN"; u.rate = .95; speechSynthesis.speak(u); };
+  $("drill-on").onclick = () => $("drill").hidden ? drill(0) : rest(); $("drill-end").onclick = () => { rest(); $("next").focus(); };
+  $("drill-go").onclick = () => { if ($("drill-a").hidden) { hush(); $("drill-a").hidden = false; $("drill-go").textContent = "Next question"; } else drill(ask + 1); };
+  $("drill-say").onclick = async () => {
+    const busy = $("drill-say").textContent; hush(); if (busy === "Stop" || busy === "One moment") return;
+    const mine = turn, part = $("drill-a").hidden ? 0 : 1, key = `${ask}.${part}`; label("One moment"); sound.src = quiet; sound.play().catch(() => {});          // played inside the tap, so an iPhone lets the voice start later
+    try {
+      if (!said.has(key)) { const made = said, blob = await speak(ask, part); made.set(key, URL.createObjectURL(blob)); }
+      if (mine !== turn) return; sound.src = said.get(key); await sound.play(); if (mine === turn) label("Stop");
+    } catch { if (mine === turn) label("Voice unavailable. Try again"); }
+  };
   $("notes-on").onclick = e => { $("notes").hidden = !$("notes").hidden; e.target.setAttribute("aria-pressed", !$("notes").hidden); };
   $("print").onclick = () => { $("sheets").replaceChildren(...D.slides.map(sheet)); print(); };
   $("download").onclick = async e => { const b = e.target; b.disabled = true; try { const a = el("a"), blob = await file(); a.href = URL.createObjectURL(blob); a.download = D.file + ".pptx"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch { b.textContent = "Couldn’t download. Try again"; } b.disabled = false; };
@@ -42,5 +53,5 @@ const Deck = (() => {
     show(at - Math.sign(x)); if (at !== was && !matchMedia("(prefers-reduced-motion:reduce)").matches) $("paper").animate([{ opacity: 0, transform: `translateX(${Math.sign(x) * -3}rem)` }, {}], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
   }, { passive: true });
   addEventListener("resize", () => { if (box.open) show(at); });
-  return { open(d, get, questions = []) { D = d; file = get; Q = questions; $("drill-on").hidden = !Q.length; rest(); box.showModal(); show(0); Silk.visible(false); $("next").focus(); }, closed: f => box.addEventListener("close", () => { hush(); f(); }) };
+  return { open(d, get, questions = [], say) { D = d; file = get; Q = questions; speak = say; said.forEach(u => URL.revokeObjectURL(u)); said.clear(); $("drill-on").hidden = !Q.length; rest(); box.showModal(); show(0); Silk.visible(false); $("next").focus(); }, closed: f => box.addEventListener("close", () => { hush(); f(); }) };
 })();
