@@ -21,18 +21,20 @@ const Deck = (() => {
   }
   function show(k) {
     at = Math.max(0, Math.min(D.slides.length - 1, k)); const z = Math.min(innerWidth / 1280, $("page").clientHeight / 720), s = sheet(D.slides[at]); s.style.transform = `scale(${z})`;
-    $("paper").style.cssText = `width:${1280 * z}px;height:${720 * z}px`; $("paper").replaceChildren(s); $("notes").textContent = D.slides[at].notes; $("deck-n").textContent = `${at + 1} of ${D.slides.length}`; $("prev").disabled = !at; $("next").disabled = at === D.slides.length - 1;
+    $("paper").style.cssText = `width:${1280 * z}px;height:${720 * z}px`; $("paper").replaceChildren(s); $("notes").textContent = D.slides[at].notes; const asking = !$("drill").hidden; $("deck-n").textContent = asking ? "" : `${at + 1} of ${D.slides.length}`; $("prev").disabled = !asking && !at; $("next").disabled = !asking && at === D.slides.length - 1;
   }
-  $("next").onclick = () => show(at + 1); $("prev").onclick = () => show(at - 1); $("deck-close").onclick = () => box.close();
+  const step = k => $("drill").hidden ? show(at + k) : drill(ask + k);          // Back and Next move whatever is on screen: slides or questions
+  $("next").onclick = () => step(1); $("prev").onclick = () => step(-1); $("deck-close").onclick = () => box.close();
   /* the boss's questions, one at a time */
   const sound = new Audio(), said = new Map(), label = t => $("drill-say").textContent = t;
   const wav = new Uint8Array(1644).fill(128); wav.set(Uint8Array.from(atob("UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAAA="), c => c.charCodeAt(0)));          // a fifth of a second of silence
   const quiet = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
   const hush = () => { turn++; sound.pause(); label("Read aloud"); };
   sound.onended = () => { if (sound.src !== quiet) label("Read aloud"); };
-  function drill(k) { hush(); ask = (k + Q.length) % Q.length; $("drill").hidden = false; $("page").style.visibility = "hidden"; $("notes").hidden = true; $("notes-on").setAttribute("aria-pressed", false); $("drill-n").textContent = `Question ${ask + 1} of ${Q.length}`; $("drill-q").textContent = Q[ask][0]; $("drill-a").textContent = Q[ask][1]; $("drill-a").hidden = true; $("drill-go").textContent = "Show my answer"; $("drill-go").focus(); }
-  const rest = () => { hush(); $("drill").hidden = true; $("page").style.visibility = ""; };
-  $("drill-on").onclick = () => $("drill").hidden ? drill(0) : rest(); $("drill-end").onclick = () => { rest(); $("next").focus(); };
+  const notes = on => { $("notes").hidden = !on; $("notes-on").setAttribute("aria-pressed", on); };
+  function drill(k) { hush(); ask = (k + Q.length) % Q.length; $("drill").hidden = false; show(at); $("page").style.visibility = "hidden"; notes(false); $("drill-on").setAttribute("aria-pressed", true); $("drill-n").textContent = `Question ${ask + 1} of ${Q.length}`; $("drill-q").textContent = Q[ask][0]; $("drill-a").textContent = Q[ask][1]; $("drill-a").hidden = true; $("drill-go").textContent = "Show my answer"; if (![$("next"), $("prev")].includes(document.activeElement)) $("drill-go").focus(); }
+  const rest = () => { hush(); $("drill").hidden = true; $("page").style.visibility = ""; $("drill-on").setAttribute("aria-pressed", false); show(at); };
+  $("drill-on").onclick = () => $("drill").hidden ? drill(ask) : rest(); $("drill-end").onclick = () => { rest(); $("next").focus(); };
   $("drill-go").onclick = () => { if ($("drill-a").hidden) { hush(); $("drill-a").hidden = false; $("drill-go").textContent = "Next question"; } else drill(ask + 1); };
   $("drill-say").onclick = async () => {
     const busy = $("drill-say").textContent; hush(); if (busy === "Stop" || busy === "One moment") return;
@@ -42,10 +44,10 @@ const Deck = (() => {
       if (mine !== turn) return; sound.src = said.get(key); await sound.play(); if (mine === turn) label("Stop");
     } catch { if (mine === turn) label("Voice unavailable. Try again"); }
   };
-  $("notes-on").onclick = e => { $("notes").hidden = !$("notes").hidden; e.target.setAttribute("aria-pressed", !$("notes").hidden); };
+  $("notes-on").onclick = () => { if ($("drill").hidden) return notes($("notes").hidden); rest(); notes(true); };          // the notes belong to a slide, so they bring the slides back
   $("print").onclick = () => { $("sheets").replaceChildren(...D.slides.map(sheet)); print(); };
   $("download").onclick = async e => { const b = e.target; b.disabled = true; try { const a = el("a"), blob = await file(); a.href = URL.createObjectURL(blob); a.download = D.file + ".pptx"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch { b.textContent = "Couldn’t download. Try again"; } b.disabled = false; };
-  box.addEventListener("keydown", e => { const k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (k) { e.preventDefault(); $("drill").hidden ? show(at + k) : drill(ask + k); } });
+  box.addEventListener("keydown", e => { const k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (k) { e.preventDefault(); step(k); } });
   let from = null;          // swipe between slides
   $("page").addEventListener("touchstart", e => { const t = e.touches[0]; from = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true });
   $("page").addEventListener("touchend", e => {
@@ -53,5 +55,5 @@ const Deck = (() => {
     show(at - Math.sign(x)); if (at !== was && !matchMedia("(prefers-reduced-motion:reduce)").matches) $("paper").animate([{ opacity: 0, transform: `translateX(${Math.sign(x) * -3}rem)` }, {}], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
   }, { passive: true });
   addEventListener("resize", () => { if (box.open) show(at); });
-  return { open(d, get, questions = [], say) { D = d; file = get; Q = questions; speak = say; said.forEach(u => URL.revokeObjectURL(u)); said.clear(); $("drill-on").hidden = !Q.length; rest(); box.showModal(); show(0); Silk.visible(false); $("next").focus(); }, closed: f => box.addEventListener("close", () => { hush(); f(); }) };
+  return { open(d, get, questions = [], say) { D = d; file = get; Q = questions; ask = 0; speak = say; said.forEach(u => URL.revokeObjectURL(u)); said.clear(); $("drill-on").hidden = !Q.length; rest(); box.showModal(); show(0); Silk.visible(false); $("next").focus(); }, closed: f => box.addEventListener("close", () => { hush(); f(); }) };
 })();
