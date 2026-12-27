@@ -36,7 +36,7 @@ const gaveUp = m => m && m.rows.some(r => r.by) && (m.rows[0].up ? "What changed
 function show(which) {          // start, calm, work
   $("start").hidden = which !== "start"; $("calm").hidden = which !== "calm"; $("work").hidden = which !== "work"; $("dock").hidden = which === "start" || which === "calm" && !asking;
   const own = plan && plan.own; document.querySelector("[data-tab=auditor]").hidden = !!own; $("dock").className = own ? "one" : ""; $("rows").className = own ? "mine" : ""; for (const id of ["nav", "present", "kit-open"]) $(id).hidden = which !== "work" || own && id !== "nav"; $("act").hidden = which !== "work"; $("say").hidden = !!own; $("rules-open").hidden = !!own;
-  Silk.visible(true); Silk.scene(which === "work" ? 1 : 0, which === "calm" ? 1 : 0); if (which !== "work") scrollTo(0, 0); hush();
+  if (which !== "work") poured = false; Silk.visible(true); Silk.scene(which === "work" ? 1 : 0, which === "calm" ? 1 : 0); if (which !== "work") scrollTo(0, 0); hush();
 }
 function leave() { plan = base = real = null; asking = false; show("start"); $("goal").focus({ preventScroll: true }); }
 function quiet(goal, head, text, chips) { $("calm-goal").textContent = goal; $("calm-head").textContent = head; $("calm-text").textContent = text; $("calm-chips").replaceChildren(...chips.map(chip)); show("calm"); $("calm-head").focus({ preventScroll: true }); }
@@ -215,10 +215,33 @@ async function open(sure) {
   answer(real.floor_held ? "The promise held" : "I missed this one", real.floor_held ? `Their real posts got ${real.total_words} views. I promised at least ${plan.words.floor}.` : `Their real posts got ${real.total_words} views, below the ${plan.words.floor} I promised. The staged ${plan.split.later} is there for weeks like this: it moves only after views are checked.`, [["Compare with simpler ways", () => scrollTo({ top: $("report").offsetTop + (phone() ? 32 : -60), behavior: calm.matches ? "auto" : "smooth" })], real.floor_held && ["Show me a miss", miss]].filter(Boolean), null, true);
 }
 const approve = async () => { const out = await call({ do: "approve" }); state = out.state; sealed = out.seal; act(); return out; };
+/* on a phone: the promise as a picture, handed to the phone's own share menu */
+function poster() {
+  const W = 1080, H = 1350, c = el("canvas", { width: W, height: H }), g = c.getContext("2d"), serif = "'Libre Caslon Display',Georgia,serif", sans = "'Inter Tight',sans-serif";
+  const text = (t, x, y, size, color, face = sans) => { g.font = `${size}px ${face}`; g.fillStyle = color; g.fillText(t, x, y, W - 160); };
+  g.fillStyle = "#08090C"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "lighter"; g.lineWidth = 1.3;
+  const F = plan.futures, lo = Math.min(...F), hi = Math.max(...F), T = 520; let c0 = 0, k = 0;
+  plan.lines.forEach((q, i) => { const n = Math.max(3, Math.round(q.share * T)), lane = 690 + (i + .5) * 420 / plan.lines.length; g.strokeStyle = dye(c0 + q.share / 2); g.globalAlpha = .34;
+    for (let j = 0; j < n; j++, k++) { const y0 = 900 + (c0 + q.share * j / n - .5) * 90, y1 = lane + (j / n - .5) * q.share * 330, y2 = 1110 - 420 * height(F[k * 7919 % F.length]); g.beginPath(); g.moveTo(-10, y0); g.bezierCurveTo(200, y0, 260, y1, 480, y1); g.bezierCurveTo(740, y1, 780, y2, W + 10, y2); g.stroke(); } c0 += q.share; });
+  g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+  text("Serinva", 80, 130, 46, "#F4F0E8", serif); text("At least", 80, 290, 64, "#F4F0E8", serif);
+  const [n, ...unit] = plan.words.floor.split(" "); text(n, 72, 500, 230, "#F4F0E8", serif); const w = g.measureText(n).width; text([...unit, "views"].join(" "), 100 + w, 500, 64, "#F4F0E8", serif);
+  text(`${plan.words.spent} on ${many(plan.creators, "creator")}. Most likely ${plan.words.mid}.`, 80, 580, 38, "#DAD6D3");
+  text(`Approved. Seal ${sealed}`, 80, 1220, 34, "#F4F0E8"); text("Simulated prices. A forecast of views, not sales.", 80, 1272, 30, "#A8A6A8");
+  return c;
+}
+async function share() {
+  const c = poster(), blob = await new Promise(f => c.toBlob(f, "image/png")), file = new File([blob], "serinva-promise.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).catch(e => { if (e.name !== "AbortError") save(); });
+  save(); function save() { const a = el("a", { href: URL.createObjectURL(blob), download: file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+}
+/* on a phone: the still silk pours down once, when a new plan first comes into view */
+let poured = false;
+new IntersectionObserver(([e]) => { if (!e.isIntersecting || poured || !phone() || calm.matches) return; poured = true; const y = $("flow").offsetTop + $("stage").offsetTop, h = $("silk").clientHeight; $("silk").animate([{ clipPath: `inset(0 0 ${Math.max(0, h - y)}px 0)` }, { clipPath: "inset(0)" }], { duration: 1500, easing: "cubic-bezier(.4,0,.2,1)" }); }).observe($("rows"));
 const miss = () => { $("week").value = MISS[1]; begin(MISS[0], async () => { await approve(); await open(sealed); }); };
 $("act").onclick = () => { if (plan.own) return details("own"); if (base) back(); run(async () => {
   if (real) return leave();
-  if (!state.approved) { const out = await approve(); return answer("Approved", `${out.reply} The promise is sealed as ${out.seal}. If anyone changes the plan, the seal changes too.`, [["See what happened", () => $("act").click(), "strong"], ["Open the team pack", kit], ["Present it", present]]); }
+  if (!state.approved) { const out = await approve(); return answer("Approved", `${out.reply} The promise is sealed as ${out.seal}. If anyone changes the plan, the seal changes too.`, [["See what happened", () => $("act").click(), "strong"], phone() && ["Share the promise", share], ["Open the team pack", kit], ["Present it", present]].filter(Boolean)); }
   await open(sealed);
 }, m => answer("That didn’t work", m)); };
 const present = () => { if (base) back(); run(async () => { const [d, k] = await Promise.all([call({ do: "deck" }), call({ do: "pack" })]); Deck.open(d, () => call({ do: "pptx" }), k.questions); }, m => answer("Present", m)); };

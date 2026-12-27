@@ -22,7 +22,7 @@
 <main id="start">
   <h1>Know the least<br>your money will do</h1>
   <p>Tell me what you’re launching and what you can spend. I’ll choose the creators, and promise the least you’ll get.</p>
-  <form id="ask"><label class="off" for="goal">Campaign and budget</label><input id="goal" maxlength="500" required autocomplete="off" placeholder="What are you launching, and for how much?"><button class="go" type="submit">Plan it</button></form>
+  <form id="ask"><label class="off" for="goal">Campaign and budget</label><input id="goal" enterkeyhint="go" maxlength="500" required autocomplete="off" placeholder="What are you launching, and for how much?"><button class="go" type="submit">Plan it</button></form>
   <p class="error" id="start-error" role="alert"></p>
   <div class="try" id="try"></div>
 </main>
@@ -41,7 +41,7 @@
 </main>
 
 <div id="dock" hidden>
-  <form id="say"><label class="off" for="text">Ask or change something</label><input id="text" maxlength="500" autocomplete="off" placeholder="Ask or change anything"><button type="submit">Send</button></form>
+  <form id="say"><label class="off" for="text">Ask or change something</label><input id="text" enterkeyhint="send" maxlength="500" autocomplete="off" placeholder="Ask or change anything"><button type="submit">Send</button></form>
   <button class="go" id="act" type="button"></button>
 </div>
 

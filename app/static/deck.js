@@ -35,6 +35,12 @@ const Deck = (() => {
   $("print").onclick = () => { $("sheets").replaceChildren(...D.slides.map(sheet)); print(); };
   $("download").onclick = async e => { const b = e.target; b.disabled = true; try { const a = el("a"), blob = await file(); a.href = URL.createObjectURL(blob); a.download = D.file + ".pptx"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch { b.textContent = "Couldn’t download. Try again"; } b.disabled = false; };
   box.addEventListener("keydown", e => { const k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (k) { e.preventDefault(); $("drill").hidden ? show(at + k) : drill(ask + k); } });
+  let from = null;          // swipe between slides
+  $("page").addEventListener("touchstart", e => { const t = e.touches[0]; from = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true });
+  $("page").addEventListener("touchend", e => {
+    if (!from) return; const t = e.changedTouches[0], x = t.clientX - from[0], y = t.clientY - from[1], was = at; from = null; if (Math.abs(x) < 45 || Math.abs(x) < 1.5 * Math.abs(y)) return;
+    show(at - Math.sign(x)); if (at !== was && !matchMedia("(prefers-reduced-motion:reduce)").matches) $("paper").animate([{ opacity: 0, transform: `translateX(${Math.sign(x) * -3}rem)` }, {}], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+  }, { passive: true });
   addEventListener("resize", () => { if (box.open) show(at); });
   return { open(d, get, questions = []) { D = d; file = get; Q = questions; $("drill-on").hidden = !Q.length; rest(); box.showModal(); show(0); Silk.visible(false); $("next").focus(); }, closed: f => box.addEventListener("close", () => { hush(); f(); }) };
 })();
