@@ -32,7 +32,7 @@ PRODUCTS = (
     ("hair care", r"shampoo|\bhair|conditioner", P(hair=1, beauty=.75, fashion=.45, lifestyle=.45), {"gaming"}, "everyone"),
     ("fashion", r"saree|kurta|sneaker|\bshoes?\b|t-?shirt|fashion|cloth(?:es|ing)|jewell?ery|handbag|\bbags?\b|\bwatch(?:es)?\b|\bjeans\b|lingerie|apparel", P(fashion=1, beauty=.65, lifestyle=.6, hair=.5), {"gaming"}, "everyone"),
     ("fitness", r"protein|\bgym\b|fitness|yoga|supplement|whey|treadmill|dumbbell", P(fitness=1, health=.8, sports=.5, food=.4), {"gaming"}, "everyone"),
-    ("health", r"vitamin|wellness|therapy|meditation|mental health|organic|ayurved", P(health=1, fitness=.8, food=.5, lifestyle=.5), {"gaming"}, "everyone"),
+    ("health", r"vitamin|wellness|therapy|meditation|mental health|condoms?|sexual wellness|organic|ayurved", P(health=1, fitness=.8, food=.5, lifestyle=.5), {"gaming"}, "everyone"),
     ("baby care", r"\bbaby\b|diaper|toddler|stroller|newborn", P(parenting=1, home=.5), {"gaming"}, "adults"),
     ("toys", r"\btoys?\b|\bdolls?\b|board game|puzzle", P(parenting=1, kids=.8, diy=.4), set(), "everyone"),
     ("travel", r"hotel|travel|\bflights?\b|luggage|\btrips?\b|holiday|resort|suitcase", P(travel=1, lifestyle=.55, outdoors=.6, photo=.45), {"gaming"}, "everyone"),
@@ -48,10 +48,14 @@ _LOCAL = re.compile(r"neighbou?rhood|\blocal(?:ity)?\b|near (?:me|by)|nearby|\bc
 _ONE_PLACE = re.compile(r"\b(?:bakery|salon|clinic|dentist|caf[eé]|restaurant|dhaba|boutique|play ?school|tuition cent(?:re|er)|showroom|hardware store|car wash|parlou?r|photography studio|banquet hall|garage)\b", re.I)      # one place unless the brief says otherwise
 _SERVICE = re.compile(r"\b(?:plumb(?:er|ers|ing)|electricians?|carpenters?|pest control|packers (?:and|&) movers|laundry service|dry clean(?:er|ers|ing)|tailors?|cater(?:er|ers|ing)|home tutors?|driving school|mechanic|(?:car|bike|ac|phone|mobile|laptop) (?:repairs?|servicing))\b", re.I)
 _NEAR = re.compile(r"\b[Nn]ear (?!Diwali|Holi|Christmas|Eid|Navratri|Durga|New Year|Valentine|January|February|March|April|May|June|July|August|September|October|November|December)[A-Z]")      # "near Andheri"
-# advertising these is a crime in India: Online Gaming Act 2025 s.6, COTPA 2003 s.5, e-cigarettes Act 2019 s.4
+# Indian law bans advertising these to the public: Online Gaming Act 2025 s.6, COTPA 2003 s.5, e-cigarettes Act 2019 s.4,
+# Infant Milk Substitutes Act 1992 s.3, Drugs and Magic Remedies Act 1954 s.3, and Drugs Rules for prescription medicines
 _BANNED = (("real-money games", re.compile(r"\b(?:sports?|online|cricket|football|ipl) betting\b|\bbetting (?:apps?|sites?|websites?|platforms?|compan(?:y|ies)|games?|brands?|exchange)\b|\bbookmakers?\b|\bgambling\b|\bcasinos?\b|\brummy\b|\bpoker\b|teen ?patti|\bsatta\b|fantasy (?:sports?|cricket|football|league)|real.money (?:gam|app)|\bcash games?\b", re.I)),
            ("tobacco", re.compile(r"\btobacco\b|cigarettes?\b(?! lighter)|\bcigars?\b|\bbidis?\b|\bgutk?ha\b|\bkhaini\b", re.I)),
            ("vapes", re.compile(r"\bvap(?:e|es|ing)\b|e-?cigarettes?\b", re.I)))
+_MEDICAL = (("infant milk, baby food and feeding bottles", re.compile(r"\b(?:baby|infant) (?:formula|milk|foods?|cereals?)\b|\bformula milk\b|feeding bottles?\b", re.I)),
+            ("cures for serious illnesses", re.compile(r"\b(?:cures?|reverses?)\b.*\b(?:diabet\w+|cancer|arthritis|asthma|epilepsy|obesity|infertility|impotence|blood pressure)\b|\b(?:diabet\w+|cancer|arthritis|asthma|epilepsy|obesity|infertility|impotence|blood pressure) cures?\b", re.I)),
+            ("prescription medicines without government permission", re.compile(r"\bprescription (?:\w+ )?(?:pills?|drugs?|medicines?|medications?|tablets?)\b", re.I)))
 _AGAINST = re.compile(r"\b(?:quit|stop|leave|anti|against|avoid|no|not|without|never|awareness|de-?addiction)\b|tobacco.free|smoke.free", re.I)      # "quit smoking app", "no casino creators"
 _TRADE = re.compile(r"industrial|machinery|\bcnc\b|\blathe\b|boilers?\b|\bpumps?\b.*(?:plant|factory)|hydraulic|wholesale|bulk (?:supply|orders?)|\boem\b|\bb2b\b|\btender\b|excavator|forklift|steel (?:pipes?|coils?)|raw materials?|conveyor|procurement|\benterprise\b|(?:for|to) (?:hr|factories|hospitals|manufacturers|distributors|retailers|law firms)\b|chemical (?:plant|supply)", re.I)
 _COMMON = set("a an and are as at be budget brand brands buy campaign creators creator for from i in is it lakh lakhs crore crores launch launching my need new of on our people product products promote promoting "
@@ -61,7 +65,7 @@ _COMMON = set("a an and are as at be budget brand brands buy campaign creators c
 
 def banned(text):
     """What Indian law forbids anyone to advertise, if this brief sells it, or None."""
-    return None if _AGAINST.search(text) else next((name for name, r in _BANNED if r.search(text)), None)
+    return next((name for name, r in (_MEDICAL if _AGAINST.search(text) else _BANNED + _MEDICAL) if r.search(text)), None)
 
 
 def unsuited(text):

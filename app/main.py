@@ -94,10 +94,7 @@ def shown(s, p, day, full=True):
     b = desk.about(s)
     L = lines_of(p, cur, b["product"])
     up, waits = sum(x["up"] for x in L), [x for x in L if x["hold"]]
-    pad = [c | {"age": "good"} for c in out if c["audit"]]
-    gone = {c["id"]: c for c in pad}
-    wanted = roster.choose(keep + pad, desk.held_back(s), set(s["include"]), s["rules"]["share"] or 1.)[0] if pad else []
-    stopped = [{"id": x["id"], "spend": cash(x["price"] * x["posts"], cur), "money": x["price"] * x["posts"], "why": gone[x["id"]]["why"]} for x in wanted if x["id"] in gone]
+    stopped = [{"id": x["id"], "spend": cash(x["price"] * x["posts"], cur), "money": x["price"] * x["posts"], "why": x["why"]} for x in desk.stopped(s, keep, out)]
     unclear = [x for x in L if x["age"] == "Unclear"]
     limit = roster.UNCLEAR_CAP * desk.held_back(s)
     chosen = desk.ids(p)

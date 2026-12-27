@@ -253,6 +253,7 @@ def follow_up(s, day, text, now, terms):
         if not p["lines"]:
             return same(tell(new, p) + " I kept the last plan.")
         return new, p, said or tell(new, p), now, None
+    text = _ONE.sub(lambda m: max(now["lines"], key=lambda x: x["risk" if m[1].lower() == "riskiest" else "spend"])["id"], text)
     if got := rules.read(text, s["rules"]):
         return change(s | {"rules": got})
     if got := read_quotes(text, s, day):
@@ -260,6 +261,8 @@ def follow_up(s, day, text, now, terms):
         return (new, p, said, now, None) if p["lines"] else same("At that price no plan is left, so I kept the last one.")
     if (topic := gates.asked(text)) and money(text, cur)[0] is None and (named := {x.upper() for x in re.findall(r"\bC\d{3,4}\b", text, re.I)}) <= ids(now) and len(named) < 2:
         return same(terms(topic, next(iter(named), None)))
+    if not re.search(r"\bC\d{4}\b", text, re.I) and money(text, cur)[0] is None and (said := plainly(s, day, text, now, terms)):
+        return same(said)
     if m := VIEWS.search(text):
         target = float(m[1].replace(",", "")) * {"l": 1e5, "c": 1e7, "m": 1e6, "k": 1e3}.get((m[2] or " ")[0].lower(), 1)
         need = budget_for(s, day, target)
@@ -312,6 +315,42 @@ def follow_up(s, day, text, now, terms):
         x = x or now["lines"][0]
         return same(f"{x['id']} makes videos about {spoken(x['top'])}, which suits this product. {cash(x['spend'], cur)} should bring about {tally(x['views'], cur)} views.")
     return same("I’m not sure what you want changed, so I changed nothing. Do you want a different budget, a creator in or out, or the reasons behind the plan?")
+
+
+def stopped(s, keep, out):
+    """Creators the forecast would have paid and the Auditor refused."""
+    pad = [c | {"age": "good"} for c in out if c["audit"]]
+    gone = {c["id"]: c["why"] for c in pad}
+    return [x | {"why": gone[x["id"]]} for x in (roster.choose(keep + pad, held_back(s), set(s["include"]), s["rules"]["share"] or 1.)[0] if pad else []) if x["id"] in gone]
+
+
+_ONE = re.compile(r"\b(?:the |your |my )?(most expensive|priciest|costliest|highest.paid|riskiest) (?:one|creator|person|name)\b", re.I)
+_PLAIN = (("gave up", r"\bg[ia]v(?:e|en|ing) (?:\w+ )?up\b|trade.?offs?\b|sacrific"), ("people", r"\bunique\b|(?:same|different) (?:people|persons?|viewers?)|overlap|counted twice|double.?count"),
+          ("agents", r"\bagents?\b|disagree|\bauditor\b|influencer intel|trend scout"), ("prices", r"\b(?:trust|real|accurate|simulated|made.up|come from)\b.*\bprices?\b|\bprices?\b.*\b(?:real|accurate|simulated|made.up|come from)\b"),
+          ("age", r"\b(?:data|numbers|figures)\b.*\b(?:current|recent|old|live|up.to.date|real.time|fresh|from)\b|how (?:old|recent|current) (?:is|are)"), ("refund", r"money back|refund"))
+
+
+def plainly(s, day, text, now, terms):
+    """Questions every manager asks, answered in code from this plan, so they never depend on Gemini."""
+    cur, topic = s["cur"], next((k for k, r in _PLAIN if re.search(r, text, re.I)), None)
+    if topic == "refund":
+        return terms("miss", None)
+    if topic == "people":
+        return "These are views, not different people. Someone who watches two of these creators counts twice, and public data does not show how often that happens."
+    if topic == "age":
+        return "No, they are real YouTube posts from 2019. The method carries over, but it must learn from today’s posts before real money moves. “Your own shortlist” takes a creator’s current views."
+    if topic == "prices":
+        n = sum(bool(x.get("quoted")) for x in now["lines"])
+        return f"{n} of {len(now['lines'])} prices are quotes you entered. The rest are simulated from each creator’s usual views." if n else f"Not yet. Every price here is simulated from a creator’s usual views. Tell me a real one, like “{now['lines'][0]['id']} wants” and the amount, and I will plan again."
+    keep, out = people(s, day) if topic else ((), ())
+    if topic == "agents":
+        no = stopped(s, keep, out)
+        return (f"Influencer Intel’s forecasts wanted {', '.join(x['id'] for x in no[:3])}{' and others' if len(no) > 3 else ''}, worth {cash(sum(x['price'] * x['posts'] for x in no), cur)}. The Campaign Auditor refused: {no[0]['why']}. The Auditor wins, because it may refuse but never raise a forecast." if no else
+                "They agree on this plan. Influencer Intel’s forecasts chose the creators, and the Campaign Auditor refused none of them. Trend Scout only suggests the topic.")
+    if topic == "gave up":
+        near = max((c for c in keep if c["id"] not in ids(now) and c["price"] <= roster.share_cap(held_back(s)) * held_back(s)), key=roster.worth, default=None)
+        return f"The closest creator I left out is {near['id']}. {why_not(s, day, near['id'], now)[0]}" if near else "Nobody suitable: every creator who fits this product and budget is in the plan."
+    return None
 
 
 spoken = lambda top: " and ".join(n.replace("diy", "DIY") for n, _ in top[:2]) or "several subjects"

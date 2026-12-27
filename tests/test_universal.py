@@ -116,3 +116,25 @@ def test_a_dollar_plan_cannot_slip_into_rupees(monkeypatch):
 @pytest.mark.parametrize("text, product", [("Mobile battle royale game, ₹1 crore", "video game"), ("A gaming phone, ₹1 crore", "smartphone"), ("Contact lenses, ₹6 lakh", "make-up"), ("A camera lens, ₹6 lakh", "camera"), ("Spoken English app, ₹5 lakh", "course or exam help")])
 def test_look_alike_words_reach_the_right_product(text, product):
     assert brief.read(text, data()[1])["product"] == product
+
+
+@pytest.mark.parametrize("text, no", [("Baby formula milk, ₹10 lakh", "banned"), ("Ayurvedic cure for diabetes without side effects, ₹10 lakh", "banned"), ("Prescription sleeping pills, ₹5 lakh", "banned"), ("Diabetes-friendly snacks, ₹5 lakh", None), ("Baby diapers, ₹5 lakh", None), ("Condoms, ₹10 lakh", None)])
+def test_medical_bans(text, no):
+    from app import desk
+    got = desk.refused(desk.NEW | {"goal": text})
+    assert (got and got[0]) == no
+
+
+def test_common_questions_are_answered_without_gemini(monkeypatch):
+    from app import main, desk
+    monkeypatch.setattr(desk.reader, "read", lambda *a: None)
+    say = lambda s, t: main.reply({"do": "say", "week": main.FIRST_WEEK, "text": t, "state": s})
+    a = main.reply({"do": "start", "week": main.FIRST_WEEK, "text": "Sunscreen for college students, ₹10,00,000"})
+    s, plan = a["state"], a["plan"]
+    for q, word in (("What did we give up?", "left out is C"), ("Are these unique people?", "counts twice"), ("Is this data current?", "2019"), ("Can I trust these prices?", "simulated"), ("Which agent disagreed?", "agree"), ("Will I get my money back?", "not protected")):
+        r = say(s, q)
+        assert word in r["reply"] and r["plan"]["words"] == plan["words"], (q, r["reply"])
+    top = max(plan["lines"], key=lambda x: x["spend"])["id"]
+    assert top not in {x["id"] for x in say(s, "drop the most expensive one")["plan"]["lines"]}
+    d = main.reply({"do": "start", "week": main.FIRST_WEEK, "text": "A dating app, ₹10,00,000"})
+    assert "Auditor refused" in say(d["state"], "Did the agents disagree?")["reply"]
