@@ -1,0 +1,240 @@
+{
+ "set": "locked",
+ "ads": 7967,
+ "creators": 1754,
+ "models": {
+  "v1 published (leaked)": {
+   "mae": 0.7422665628614145,
+   "miss": 1.7164890342807562,
+   "in2": 0.5914064081755589,
+   "small": 0.7860464822181992,
+   "cover": 0.8098055416395796,
+   "width": 2.464835158774357,
+   "crossed": 0,
+   "error cut vs usual views": [
+    0.07804395015214494,
+    0.05866106719949194,
+    0.09730757638724873
+   ],
+   "error cut vs last 5": [
+    0.11563310430123885,
+    0.094163961357174,
+    0.13730059572652784
+   ],
+   "floor held": [
+    0.9285714285714286,
+    0.8943661971830986,
+    0.9730215827338129
+   ],
+   "floor held by rule": {
+    "price follows usual views": 0.9785714285714285,
+    "price follows followers": 0.9071428571428571,
+    "big names discounted": 0.9285714285714286,
+    "big names at a premium": 0.9
+   },
+   "campaign bias": -0.07627833092009939,
+   "campaign bias by rule": {
+    "price follows usual views": 0.019025924619532786,
+    "price follows followers": -0.1064965187194753,
+    "big names discounted": -0.08240711589912408,
+    "big names at a premium": -0.0992165381550103
+   },
+   "bias of all campaigns added up": -0.05009801292987548,
+   "promise per 10 lakh spent": 4440593.159787125,
+   "typical campaign views": 4871887.605632203
+  },
+  "v1 fair (leak removed)": {
+   "mae": 0.7508192507118864,
+   "miss": 1.7395380606988993,
+   "in2": 0.5878506448077175,
+   "small": 0.7906594640984821,
+   "cover": 0.8102102202940086,
+   "width": 2.4896144956043598,
+   "crossed": 0,
+   "error cut vs usual views": [
+    0.06742080922039428,
+    0.04824830250091617,
+    0.08633515775068723
+   ],
+   "error cut vs last 5": [
+    0.10544308041676731,
+    0.08410946448370307,
+    0.12682895122775814
+   ],
+   "floor held": [
+    0.9375,
+    0.9110738255033557,
+    0.976027397260274
+   ],
+   "floor held by rule": {
+    "price follows usual views": 0.9785714285714285,
+    "price follows followers": 0.9,
+    "big names discounted": 0.9357142857142857,
+    "big names at a premium": 0.9357142857142857
+   },
+   "campaign bias": -0.06697647499374049,
+   "campaign bias by rule": {
+    "price follows usual views": 0.011029157622680863,
+    "price follows followers": -0.10008334741899139,
+    "big names discounted": -0.06999798619704278,
+    "big names at a premium": -0.1037706671257228
+   },
+   "bias of all campaigns added up": -0.06422680415147297,
+   "promise per 10 lakh spent": 4444714.329514709,
+   "typical campaign views": 4856990.982601392
+  },
+  "Lean v2": {
+   "mae": 0.7464351630338326,
+   "miss": 1.7137355072753053,
+   "in2": 0.5965201161188896,
+   "small": 0.7797048744450588,
+   "cover": 0.8190499388581087,
+   "width": 2.4435941950561273,
+   "crossed": 0,
+   "error cut vs usual views": [
+    0.07286620627864737,
+    0.05421138051047145,
+    0.0908722260394071
+   ],
+   "error cut vs last 5": [
+    0.1106664626951841,
+    0.08902264705140557,
+    0.1319108233788546
+   ],
+   "floor held": [
+    0.9178571428571428,
+    0.8903225806451613,
+    0.954248366013072
+   ],
+   "floor held by rule": {
+    "price follows usual views": 0.9857142857142858,
+    "price follows followers": 0.8928571428571429,
+    "big names discounted": 0.9142857142857143,
+    "big names at a premium": 0.8785714285714286
+   },
+   "campaign bias": -0.01513983381013806,
+   "campaign bias by rule": {
+    "price follows usual views": 0.11393386776542691,
+    "price follows followers": -0.04332270918389225,
+    "big names discounted": -0.048837591441314054,
+    "big names at a premium": -0.05872960520808501
+   },
+   "bias of all campaigns added up": -0.0013852238262701544,
+   "promise per 10 lakh spent": 4567731.816829256,
+   "typical campaign views": 4899575.501343069
+  }
+ },
+ "campaigns": 560,
+ "Lean v2 error cut vs v1 fair": [
+  0.0058390720188609135,
+  -0.001719599347608436,
+  0.013368794232849868
+ ],
+ "Lean v2 error cut vs v1 published": [
+  -0.005616041973315333,
+  -0.015459493114041573,
+  0.004378525632946997
+ ],
+ "quarters": {
+  "Q1 2019": {
+   "ads": 2459,
+   "mae": 0.7367403178437418,
+   "error cut vs usual views": [
+    0.0854625863628724,
+    0.05974512017248203,
+    0.10985376128483988
+   ],
+   "80% range": 0.8161557859892613,
+   "campaigns planned": 276,
+   "floor held": 0.9202898550724637
+  },
+  "Q2 2019": {
+   "ads": 3751,
+   "mae": 0.7264750466027445,
+   "error cut vs usual views": [
+    0.06109900077909203,
+    0.036793816135173865,
+    0.08485169786519184
+   ],
+   "80% range": 0.8156867784968982,
+   "campaigns planned": 264,
+   "floor held": 0.9128787878787878
+  },
+  "Q3 2019": {
+   "ads": 1757,
+   "mae": 0.654404007181933,
+   "error cut vs usual views": [
+    0.09813172886766086,
+    0.06796098223428365,
+    0.12808483907169815
+   ],
+   "80% range": 0.8317716594434107,
+   "campaigns planned": 20,
+   "floor held": 0.95
+  }
+ },
+ "quotes moved up to 30%": {
+  "floor held": 0.9146428571428571,
+  "views vs most followed": {
+   "all": [
+    1.7525241078297549,
+    1.6787661690757,
+    1.854590754703099
+   ],
+   "big names at a premium": [
+    2.462738581723518,
+    2.3250035412205325,
+    2.668464849965722
+   ],
+   "big names discounted": [
+    1.401344043834086,
+    1.3288780042294268,
+    1.4903680217743223
+   ],
+   "price follows followers": [
+    2.0404673994324827,
+    1.9371176468214895,
+    2.1587176409411684
+   ],
+   "price follows usual views": [
+    1.3395633499377504,
+    1.2802454317703236,
+    1.4402387702721235
+   ]
+  },
+  "views vs hot lately": {
+   "all": [
+    1.0535220440778141,
+    1.036938811865916,
+    1.0692192082425602
+   ],
+   "big names at a premium": [
+    1.0254164218898718,
+    1.0070373817886762,
+    1.0445902343165214
+   ],
+   "big names discounted": [
+    1.0356434356796937,
+    1.0234893239896874,
+    1.0527385809089016
+   ],
+   "price follows followers": [
+    1.040378218201666,
+    1.032247585705516,
+    1.0517370661139394
+   ],
+   "price follows usual views": [
+    1.114994520267534,
+    1.0709278873177202,
+    1.155299267121382
+   ]
+  }
+ },
+ "pass marks": {
+  "1. at least 5% lower error than usual views": true,
+  "2. no more than 1% worse than fair v1": true,
+  "3. 80% range holds 77-83%": true,
+  "4. floor holds 85-95%": true,
+  "5. most-likely bias within 5%": true
+ }
+}

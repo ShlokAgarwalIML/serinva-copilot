@@ -1,0 +1,6 @@
+-r requirements.txt
+pandas>=3,<4
+pyarrow>=23
+scikit-learn==1.9.0
+zstandard
+pytest>=9

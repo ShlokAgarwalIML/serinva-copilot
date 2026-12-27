@@ -1,0 +1,63 @@
+{
+ "capped at 3x": {
+  "against Lean v2 forecast": {
+   "gain": [
+    0.0422,
+    0.0326,
+    0.0517
+   ],
+   "bad case, even": 0.921,
+   "bad case, leaning": 0.94
+  },
+  "against usual views (v1's rule)": {
+   "gain": [
+    0.0521,
+    0.0417,
+    0.0617
+   ],
+   "bad case, even": 0.933,
+   "bad case, leaning": 0.955
+  }
+ },
+ "capped at 5x": {
+  "against Lean v2 forecast": {
+   "gain": [
+    0.053,
+    0.0409,
+    0.0641
+   ],
+   "bad case, even": 1.015,
+   "bad case, leaning": 1.03
+  },
+  "against usual views (v1's rule)": {
+   "gain": [
+    0.0656,
+    0.0526,
+    0.0777
+   ],
+   "bad case, even": 1.006,
+   "bad case, leaning": 1.025
+  }
+ },
+ "capped at 20x": {
+  "against Lean v2 forecast": {
+   "gain": [
+    0.0746,
+    0.0531,
+    0.0966
+   ],
+   "bad case, even": 1.113,
+   "bad case, leaning": 1.134
+  },
+  "against usual views (v1's rule)": {
+   "gain": [
+    0.0922,
+    0.0698,
+    0.1164
+   ],
+   "bad case, even": 1.113,
+   "bad case, leaning": 1.132
+  }
+ },
+ "creators": 1447
+}

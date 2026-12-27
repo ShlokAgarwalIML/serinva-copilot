@@ -1,0 +1,25 @@
+# Alias, likely viewers, topic, flag. Read by Claude from recent titles, before any result was looked at. No names are stored.
+# K children, T teens, Y 18-24, A 25 and over, M mixed or unclear. org = a company or newsroom, risk = needs a human decision.
+C001 Y fashion;C002 M hair;C003 A news org;C004 A home;C005 Y travel;C006 Y beauty;C007 A parenting;C008 Y tech;C009 T vlog;C010 T gaming
+C011 A hair;C012 T gaming;C013 T entertainment;C014 M tech;C015 Y tech;C016 Y entertainment;C017 Y hair;C018 Y gaming org;C019 A photo;C020 M beauty
+C021 Y tech;C022 Y beauty;C023 Y entertainment org;C024 Y fashion;C025 M food;C026 K vlog;C027 T entertainment;C028 Y beauty;C029 T sports;C030 A home
+C031 Y tech;C032 T gaming;C033 M study;C034 A home;C035 A news org;C036 A news org;C037 T gaming;C038 Y study;C039 A news org;C040 Y fashion
+C041 Y music;C042 A diy;C043 A diy;C044 Y beauty;C045 A tech;C046 Y photo;C047 Y beauty;C048 A vaping risk;C049 T sports;C050 Y beauty
+C051 Y fashion;C052 A tech;C053 A news org;C054 A photo;C055 Y fashion;C056 T gaming;C057 A home;C058 A food;C059 A diy;C060 Y sports
+C061 A parenting;C062 T gaming;C063 Y food;C064 Y gaming;C065 Y beauty;C066 A beauty;C067 A news org;C068 A beauty;C069 T gaming;C070 A gaming
+C071 T gaming;C072 Y vlog;C073 A fashion;C074 Y sports;C075 T gaming;C076 T gaming;C077 A tech;C078 A guns risk;C079 K entertainment org;C080 T gaming
+C081 A fashion;C082 A diy;C083 Y beauty;C084 A tech;C085 M beauty;C086 Y tech;C087 Y beauty;C088 M beauty;C089 A travel;C090 Y gaming
+C091 A fashion;C092 Y sports;C093 A music;C094 Y gaming;C095 M beauty;C096 Y gaming;C097 A food;C098 A gaming;C099 Y tech;C100 Y gaming
+C101 A tech org;C102 A beauty;C103 Y vlog risk;C104 Y tech;C105 A fashion;C106 Y tech;C107 Y vlog;C108 A diy;C109 M beauty;C110 Y beauty
+C111 T vlog;C112 T gaming;C113 A money;C114 T gaming;C115 M entertainment;C116 Y gaming;C117 A home;C118 Y fashion;C119 Y gaming;C120 Y hair
+C121 M sports;C122 M tech;C123 T gaming;C124 T gaming;C125 M fashion;C126 T gaming;C127 Y tech;C128 T gaming;C129 A sports;C130 Y beauty
+C131 A home;C132 T beauty;C133 A books;C134 T fashion;C135 Y beauty;C136 A outdoors;C137 A photo;C138 Y photo;C139 A entertainment org;C140 Y fashion
+C141 Y beauty;C142 A outdoors;C143 Y beauty;C144 A parenting;C145 Y fashion;C146 A food;C147 T beauty;C148 A sports;C149 A beauty;C150 Y beauty
+C151 Y music;C152 A parenting;C153 M study;C154 A beauty;C155 M beauty;C156 A tech;C157 A fashion;C158 A parenting;C159 M entertainment org;C160 M study
+C161 M beauty;C162 T gaming;C163 A news risk;C164 Y fashion;C165 Y fashion;C166 Y beauty;C167 A fashion;C168 A outdoors;C169 T vlog;C170 Y tech
+C171 Y beauty;C172 T gaming risk;C173 A tech;C174 Y gaming;C175 Y fashion;C176 Y tech;C177 Y gaming;C178 Y food;C179 A beauty;C180 M beauty
+C181 A news org;C182 A gaming;C183 T entertainment;C184 A home;C185 T study;C186 Y fashion;C187 Y fitness;C188 Y vlog;C189 T fashion;C190 Y vlog
+C191 M cars;C192 K toys;C193 Y gaming;C194 M hair;C195 Y beauty;C196 A music org;C197 A money;C198 Y vlog;C199 Y gaming;C200 M sports
+C201 A gambling risk;C202 A gaming;C203 Y beauty;C204 A fitness;C205 A travel;C206 Y books;C207 A tech;C208 A outdoors;C209 Y beauty;C210 Y tech
+C211 T gaming;C212 Y entertainment;C213 Y hair;C214 A guns risk;C215 Y gaming;C216 Y beauty;C217 Y gaming;C218 A travel;C219 A money;C220 Y fashion
+C221 T gaming risk;C222 M vlog;C223 T gaming;C224 A diy

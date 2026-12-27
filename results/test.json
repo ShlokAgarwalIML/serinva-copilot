@@ -1,0 +1,270 @@
+{
+ "rows": {
+  "train": 656333,
+  "tune": 149680,
+  "test": 199007,
+  "locked": 45010
+ },
+ "forecasts": {
+  "paid_posts": 40856,
+  "creators": 7476,
+  "error cut vs usual views": [
+   0.0833,
+   0.0744,
+   0.092
+  ],
+  "error cut vs average of last 5": [
+   0.1227,
+   0.112,
+   0.1332
+  ],
+  "error cut vs own past ads": [
+   0.1572,
+   0.1469,
+   0.1672
+  ],
+  "80% range held": [
+   0.8055,
+   0.798,
+   0.813
+  ],
+  "typical range, times usual": [
+   0.34,
+   3.65
+  ]
+ },
+ "plans": {
+  "big names at a premium": {
+   "campaigns": 350,
+   "categories": 13,
+   "independent blocks": 5,
+   "views vs most followed": [
+    4.785,
+    4.175,
+    5.323
+   ],
+   "won, lost vs most followed": [
+    0.951,
+    0.049
+   ],
+   "blocks vs most followed": [
+    4.821,
+    5.454,
+    3.676,
+    5.463,
+    4.683
+   ],
+   "views vs usual views": [
+    1.014,
+    0.994,
+    1.03
+   ],
+   "won, lost vs usual views": [
+    0.469,
+    0.337
+   ],
+   "blocks vs usual views": [
+    1.033,
+    1.003,
+    1.041,
+    0.995,
+    0.988
+   ],
+   "views vs hot lately": [
+    1.042,
+    1.028,
+    1.055
+   ],
+   "won, lost vs hot lately": [
+    0.549,
+    0.337
+   ],
+   "blocks vs hot lately": [
+    1.033,
+    1.02,
+    1.048,
+    1.065,
+    1.046
+   ],
+   "floor reached": 0.92,
+   "inside range": 0.866,
+   "floor / middle": 0.57,
+   "usual-views plan fell short": 0.54,
+   "real / our middle": 0.873
+  },
+  "big names discounted": {
+   "campaigns": 350,
+   "categories": 13,
+   "independent blocks": 5,
+   "views vs most followed": [
+    1.722,
+    1.603,
+    1.889
+   ],
+   "won, lost vs most followed": [
+    0.949,
+    0.051
+   ],
+   "blocks vs most followed": [
+    1.966,
+    1.663,
+    1.518,
+    1.669,
+    1.932
+   ],
+   "views vs usual views": [
+    1.018,
+    1.007,
+    1.029
+   ],
+   "won, lost vs usual views": [
+    0.483,
+    0.3
+   ],
+   "blocks vs usual views": [
+    1.023,
+    1.033,
+    1.012,
+    0.998,
+    1.029
+   ],
+   "views vs hot lately": [
+    1.014,
+    1.005,
+    1.024
+   ],
+   "won, lost vs hot lately": [
+    0.554,
+    0.311
+   ],
+   "blocks vs hot lately": [
+    1.018,
+    1.02,
+    0.996,
+    1.012,
+    1.029
+   ],
+   "floor reached": 0.929,
+   "inside range": 0.886,
+   "floor / middle": 0.582,
+   "usual-views plan fell short": 0.537,
+   "real / our middle": 0.885
+  },
+  "price follows followers": {
+   "campaigns": 350,
+   "categories": 13,
+   "independent blocks": 5,
+   "views vs most followed": [
+    3.368,
+    2.875,
+    3.765
+   ],
+   "won, lost vs most followed": [
+    0.966,
+    0.034
+   ],
+   "blocks vs most followed": [
+    3.506,
+    3.814,
+    2.449,
+    3.852,
+    3.479
+   ],
+   "views vs usual views": [
+    1.019,
+    1.008,
+    1.027
+   ],
+   "won, lost vs usual views": [
+    0.543,
+    0.291
+   ],
+   "blocks vs usual views": [
+    1.021,
+    1.025,
+    1.031,
+    1.001,
+    1.014
+   ],
+   "views vs hot lately": [
+    1.025,
+    1.017,
+    1.035
+   ],
+   "won, lost vs hot lately": [
+    0.611,
+    0.283
+   ],
+   "blocks vs hot lately": [
+    1.027,
+    1.028,
+    1.01,
+    1.025,
+    1.041
+   ],
+   "floor reached": 0.903,
+   "inside range": 0.849,
+   "floor / middle": 0.576,
+   "usual-views plan fell short": 0.526,
+   "real / our middle": 0.878
+  },
+  "price follows usual views": {
+   "campaigns": 350,
+   "categories": 13,
+   "independent blocks": 5,
+   "views vs most followed": [
+    1.321,
+    1.172,
+    1.398
+   ],
+   "won, lost vs most followed": [
+    0.74,
+    0.26
+   ],
+   "blocks vs most followed": [
+    1.259,
+    1.445,
+    1.386,
+    1.334,
+    1.083
+   ],
+   "views vs usual views": [
+    1.515,
+    1.304,
+    1.691
+   ],
+   "won, lost vs usual views": [
+    0.743,
+    0.229
+   ],
+   "blocks vs usual views": [
+    1.754,
+    1.318,
+    1.784,
+    1.415,
+    1.24
+   ],
+   "views vs hot lately": [
+    1.076,
+    1.053,
+    1.099
+   ],
+   "won, lost vs hot lately": [
+    0.594,
+    0.38
+   ],
+   "blocks vs hot lately": [
+    1.099,
+    1.035,
+    1.062,
+    1.109,
+    1.077
+   ],
+   "floor reached": 0.909,
+   "inside range": 0.88,
+   "floor / middle": 0.471,
+   "usual-views plan fell short": 0.514,
+   "real / our middle": 0.902
+  }
+ }
+}

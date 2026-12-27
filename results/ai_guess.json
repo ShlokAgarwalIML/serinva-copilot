@@ -1,0 +1,26 @@
+{
+ "posts": 120,
+ "average error": {
+  "our model": 0.7168,
+  "AI guess": 0.7274,
+  "usual views": 0.7696,
+  "last 5": 0.7763
+ },
+ "our error cut": {
+  "AI guess": [
+   0.0146,
+   -0.0698,
+   0.0914
+  ],
+  "usual views": [
+   0.0687,
+   -0.0186,
+   0.1444
+  ],
+  "last 5": [
+   0.0767,
+   -0.0274,
+   0.1667
+  ]
+ }
+}

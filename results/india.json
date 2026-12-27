@@ -1,0 +1,22 @@
+{
+ "all posts": {
+  "creators": 296,
+  "posts": 4382,
+  "error cut vs usual views": [
+   0.0468,
+   0.0279,
+   0.0652
+  ],
+  "80% range held": 0.797
+ },
+ "paid posts": {
+  "creators": 105,
+  "posts": 731,
+  "error cut vs usual views": [
+   0.0197,
+   -0.052,
+   0.0877
+  ],
+  "80% range held": 0.8094
+ }
+}

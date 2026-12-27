@@ -1,0 +1,22 @@
+{
+ "creators cheating": 0.1,
+ "views bought on": "last 5 posts, 4x",
+ "before": {
+  "campaigns": 65,
+  "ours": 0.118,
+  "hot lately": 0.128,
+  "usual views": 0.119,
+  "ours views, million": 12.0,
+  "hot lately views, million": 11.45,
+  "usual views views, million": 11.43
+ },
+ "after": {
+  "campaigns": 65,
+  "ours": 0.16,
+  "hot lately": 0.258,
+  "usual views": 0.145,
+  "ours views, million": 11.86,
+  "hot lately views, million": 10.75,
+  "usual views views, million": 11.65
+ }
+}

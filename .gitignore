@@ -1,0 +1,15 @@
+/data/
+.env
+__pycache__/
+node_modules/
+# files holding raw video titles, wherever they end up
+*my_label_check*
+*titles*.txt
+*titles*.csv
+*titles*.json
+*.csv.tmp
+.DS_Store
+.pytest_cache/
+.claude/
+.vercel/
+docs/report.html

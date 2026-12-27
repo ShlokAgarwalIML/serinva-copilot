@@ -1,0 +1,30 @@
+{
+ "capped at 3x": {
+  "gain": [
+   0.0489,
+   0.0439,
+   0.0538
+  ],
+  "bad case, even": 0.966,
+  "bad case, leaning": 0.991
+ },
+ "capped at 5x": {
+  "gain": [
+   0.0587,
+   0.053,
+   0.0652
+  ],
+  "bad case, even": 1.067,
+  "bad case, leaning": 1.091
+ },
+ "capped at 20x": {
+  "gain": [
+   0.081,
+   0.0696,
+   0.0936
+  ],
+  "bad case, even": 1.195,
+  "bad case, leaning": 1.213
+ },
+ "creators": 5654
+}

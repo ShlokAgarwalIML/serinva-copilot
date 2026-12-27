@@ -1,0 +1,65 @@
+{
+ "campaigns": 142,
+ "Influencer Intel": {
+  "views with vs without": [
+   1.1195,
+   1.0914,
+   1.1599
+  ],
+  "plans changed": 0.808,
+  "won, lost": [
+   0.507,
+   0.301
+  ]
+ },
+ "Trend Scout": {
+  "views with vs without": [
+   0.9979,
+   0.9908,
+   1.0015
+  ],
+  "plans changed": 0.053,
+  "won, lost": [
+   0.033,
+   0.019
+  ]
+ },
+ "Trend Scout, choosing the topic": {
+  "beauty": {
+   "weeks": 26,
+   "ours vs average topic": 1.084,
+   "always-best topic vs average": 1.061
+  },
+  "wellness": {
+   "weeks": 26,
+   "ours vs average topic": 1.045,
+   "always-best topic vs average": 1.047
+  },
+  "tech": {
+   "weeks": 26,
+   "ours vs average topic": 1.089,
+   "always-best topic vs average": 1.089
+  },
+  "lifestyle": {
+   "weeks": 26,
+   "ours vs average topic": 1.179,
+   "always-best topic vs average": 1.179
+  },
+  "student": {
+   "weeks": 26,
+   "ours vs average topic": 1.066,
+   "always-best topic vs average": 1.06
+  }
+ },
+ "Auditor, adults-only product": {
+  "plans changed": 0.993,
+  "share of picks with a young audience, before": 0.238,
+  "after": 0.0,
+  "views kept": 0.572
+ },
+ "Auditor, odd follower jumps": {
+  "posts flagged": 0.0021,
+  "average miss, flagged": -0.37,
+  "average miss, others": 0.056
+ }
+}

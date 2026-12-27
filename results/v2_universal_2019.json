@@ -1,0 +1,72 @@
+{
+ "plans": 5832,
+ "floor held": [
+  0.9525034293552812,
+  0.9138007054673721,
+  0.9726851851851852
+ ],
+ "floor held, 4+ creators": [
+  0.9516616314199395,
+  0.9116438356164384,
+  0.972007722007722
+ ],
+ "median bias": 0.021175358392302224,
+ "all added up": 0.036905662113109416,
+ "qualified views vs most followed, same suitable creators": [
+  2.0469994430521297,
+  1.9151929441549695,
+  2.1317102275557174
+ ],
+ "average fit": 0.7866750020880418,
+ "fit when raw views alone decide (₹10 lakh)": 0.04879918103884518,
+ "by budget": {
+  "50000": {
+   "plans": 1458.0,
+   "creators": 4.0,
+   "posts": 4.0,
+   "most": 4.0,
+   "used": 0.9,
+   "floor": 0.941,
+   "bias": 0.095,
+   "total": 0.567,
+   "fit": 0.801,
+   "raw_fit": NaN
+  },
+  "1000000": {
+   "plans": 1458.0,
+   "creators": 13.0,
+   "posts": 13.0,
+   "most": 13.0,
+   "used": 0.771,
+   "floor": 0.945,
+   "bias": -0.021,
+   "total": 0.028,
+   "fit": 0.78,
+   "raw_fit": 0.049
+  },
+  "5000000": {
+   "plans": 1458.0,
+   "creators": 30.5,
+   "posts": 59.0,
+   "most": 60.0,
+   "used": 0.659,
+   "floor": 0.954,
+   "bias": 0.018,
+   "total": 0.025,
+   "fit": 0.783,
+   "raw_fit": NaN
+  },
+  "20000000": {
+   "plans": 1458.0,
+   "creators": 60.0,
+   "posts": 95.0,
+   "most": 60.0,
+   "used": 0.317,
+   "floor": 0.97,
+   "bias": 0.023,
+   "total": 0.034,
+   "fit": 0.783,
+   "raw_fit": NaN
+  }
+ }
+}

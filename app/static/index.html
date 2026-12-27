@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serinva</title>
+<meta name="description" content="Plans a creator budget and tells you the least it will bring.">
+<meta name="theme-color" content="#08090C">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Libre+Caslon+Display&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="starting">
+<canvas id="silk" aria-hidden="true"></canvas>
+<header class="top">
+  <button class="mark" id="home" type="button">Serinva</button>
+  <nav id="nav" aria-label="Plan details" hidden><button type="button" data-tab="creators">Creators</button><button type="button" data-tab="auditor">Auditor</button><button type="button" data-tab="even">Break even</button><button type="button" data-tab="own"><span class="long">Your own shortlist</span><span class="short">Shortlist</span></button></nav>
+  <div class="tools"><button type="button" id="rules-open">Client rules</button><button type="button" id="kit-open" hidden>Team pack</button><button type="button" id="present" hidden>Present</button></div>
+</header>
+
+<main id="start">
+  <h1>Know the least<br>your money will do</h1>
+  <p>Tell me what you’re launching and what you can spend. I’ll choose the creators, and promise the least you’ll get.</p>
+  <form id="ask"><label class="off" for="goal">Campaign and budget</label><input id="goal" maxlength="500" required autocomplete="off" placeholder="What are you launching, and for how much?"><button class="go" type="submit">Plan it</button></form>
+  <p class="error" id="start-error" role="alert"></p>
+  <div class="try" id="try"></div>
+</main>
+
+<main id="calm" hidden><p id="calm-goal"></p><h2 id="calm-head" tabindex="-1"></h2><p id="calm-text"></p><div class="chips" id="calm-chips"></div></main>
+
+<main id="work" hidden>
+  <section id="stage">
+    <div id="head">
+      <div id="promise"><p id="brief"></p><h2 tabindex="-1"><span class="least" id="least">At least</span><span id="big"></span> <small id="big-unit"></small></h2><p id="sum"></p><p id="kept"></p></div>
+      <div id="side"><div id="facts"></div><div id="answer" role="status" hidden><button type="button" id="answer-close">Close</button><p class="q"></p><p class="a"></p><div class="moved"></div><div class="chips"></div></div></div>
+    </div>
+    <div id="flow"><div id="from"></div><div id="rows"></div><div id="axis" aria-hidden="true"></div><label class="off" for="line">Views to reach</label><input type="range" id="line" min="0" max="1000"></div>
+  </section>
+  <section id="report"></section>
+</main>
+
+<div id="dock" hidden>
+  <form id="say"><label class="off" for="text">Ask or change something</label><input id="text" maxlength="500" autocomplete="off" placeholder="Ask or change anything"><button type="submit">Send</button></form>
+  <button class="go" id="act" type="button"></button>
+</div>
+
+<dialog id="panel" class="side wide-side" aria-label="Plan details"><div class="tabs" id="panel-tabs"></div><div id="panel-in"></div><p class="error" id="panel-error" role="alert"></p><form method="dialog"><button>Close</button></form></dialog>
+
+<dialog id="rules" class="side" aria-labelledby="rules-title"><form method="dialog" id="rules-form">
+  <h2 id="rules-title">Client rules</h2><p>The plan follows these every time. You can also just say them.</p>
+  <label>Client name<input name="client" maxlength="60" autocomplete="off" placeholder="Shown on the presentation"></label>
+  <fieldset><legend>Most money for one creator</legend><label><input type="radio" name="share" value="" checked>No limit</label><label><input type="radio" name="share" value="0.25">25%</label><label><input type="radio" name="share" value="0.15">15%</label><label><input type="radio" name="share" value="0.1">10%</label></fieldset>
+  <fieldset><legend>Keep part of the budget back</legend><label><input type="radio" name="reserve" value="0" checked>None</label><label><input type="radio" name="reserve" value="0.1">10%</label><label><input type="radio" name="reserve" value="0.2">20%</label></fieldset>
+  <fieldset><legend>Leave out creators who post about</legend><div id="avoid"></div></fieldset>
+  <label class="check"><input type="checkbox" name="steady">Steady performers only</label>
+  <label class="check"><input type="checkbox" name="proof">Audience report from everyone before paying</label>
+  <label>Planning week<select id="week"></select></label>
+  <p class="error" role="alert"></p><div class="end"><button class="go" value="save">Use these rules</button><button value="close" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<dialog id="kit" class="side wide-side" aria-labelledby="kit-title">
+  <h2 id="kit-title" tabindex="-1" autofocus>Team pack</h2><p>Drafts for you to finish. Nothing is sent to anyone.</p>
+  <div class="tabs" id="kit-tabs"></div><div id="kit-in"></div>
+  <p class="error" id="kit-error" role="alert"></p><div class="end"><button type="button" class="go" id="kit-get">Download everything</button><form method="dialog"><button>Close</button></form></div></dialog>
+
+<dialog id="creator" class="side"><div id="creator-in"></div><form method="dialog"><button>Close</button></form></dialog>
+
+<dialog id="deck" aria-label="Presentation"><div id="page"><div id="paper"></div></div><p id="notes" hidden></p><div id="drill" hidden><p id="drill-n"></p><h2 id="drill-q" aria-live="polite"></h2><p id="drill-a" hidden></p><div><button type="button" class="go" id="drill-go">Show my answer</button><button type="button" id="drill-say">Read aloud</button><button type="button" id="drill-end">Back to slides</button></div></div>
+  <div class="bar"><button type="button" id="deck-close">Close</button><span id="deck-n"></span><button type="button" id="prev">Back</button><button type="button" id="next">Next</button><button type="button" id="notes-on" aria-pressed="false">Speaker notes</button><button type="button" id="drill-on">Practise<span class="long"> questions</span></button><button type="button" id="print">Save as PDF</button><button type="button" class="go" id="download"><span class="long">Download </span>PowerPoint</button></div></dialog>
+<div id="sheets" aria-hidden="true"></div>
+
+<dialog id="about" class="side"><h2 tabindex="-1" autofocus>What’s real here</h2><dl>
+  <dt>Creators and views</dt><dd>Real YouTube posts from 2019, from an open research dataset (CC BY 4.0). Names are replaced with codes, and views are rounded so nobody can look a creator up.</dd>
+  <dt>Why not Instagram</dt><dd>Instagram’s terms forbid scraping, and there is no open history of Reels to test on. In real use, creators would connect their own account, and the same checks would run on Reels.</dd>
+  <dt>Prices</dt><dd>Simulated: ₹0.50 for each view a creator usually gets, at least ₹2,000. Type in a real quote and the plan reworks itself. Foreign budgets use fixed rates: $1 = ₹93, €1 = ₹99, £1 = ₹119.</dd>
+  <dt>Why the ranges are wide</dt><dd>One video is hard to predict. Its likely best result is about 11 times its likely worst (2.44 on the log scale we measure in). Several creators together are steadier, which is why the promise is for the whole plan.</dd>
+  <dt>The promise, tested</dt><dd>On 560 test campaigns with creators the model had never seen, plans reached it 91.8% of the time. That was a second look: an earlier version had been scored on the same creators once. A later check on a wider mix of products gave 95.3%, but those creators were not kept sealed, so trust the first figure.</dd>
+  <dt>The likely number</dt><dd>1.5% too high on average. That average hides a spread. Under our four ways of setting prices it was 11% too low, then 4%, 5% and 6% too high.</dd>
+  <dt>The silk</dt><dd>Ribbons are as wide as each payment. On a computer, each of the 2,000 threads ends at one simulated result of your plan. A phone shows half of them. Returned money is drawn as a pale band, not to scale when it is large.</dd>
+  <dt>Viewer ages</dt><dd>YouTube doesn’t publish them. An AI judged them from video titles, and nobody has checked those labels against real ages. That is why some payments wait for proof.</dd>
+  <dt>Your messages</dt><dd>Read by our own code first. If it isn’t sure, the message goes to Google’s Gemini, which may use it to improve its products. Don’t type anything confidential.</dd>
+  <dt>Sales</dt><dd>Never predicted. This forecasts views only.</dd></dl><form method="dialog"><button>Close</button></form></dialog>
+<script src="/silk.js"></script><script src="/deck.js"></script><script src="/app.js"></script>
+</body>
+</html>
