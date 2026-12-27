@@ -81,7 +81,7 @@ function count(to, from, end) {
 const shown = () => { const L = plan.lines; if (L.length <= ROWS) return L; const r = L.slice(ROWS - 1), sum = k => r.reduce((a, q) => a + q[k], 0); return [...L.slice(0, ROWS - 1), { more: r.length, share: sum("share"), pay: cash(sum("spend")) }]; };
 function draw(from = 0) {
   const own = plan.own, n = plan.creators, L = shown(), back = plan.left / plan.budget;
-  $("brief").textContent = own ? "Empirical Portfolio Risk & Staged Escrow Mode" : plan.goal; $("brief").title = $("brief").textContent; $("least").textContent = real ? real.floor_held ? "The promise held. They got" : "I was wrong. They got" : "At least";
+  $("brief").textContent = own ? "Your own shortlist, stress-tested" : plan.goal; $("brief").title = $("brief").textContent; $("least").textContent = real ? real.floor_held ? "The promise held. They got" : "I was wrong. They got" : "At least";
   count(real ? real.total : plan.floor, from, real ? real.total_words : plan.words.floor);
   $("sum").replaceChildren(real ? `You were promised at least ${plan.words.floor}. Seal ${sealed}` : `Most likely ${plan.words.mid}. ${plan.words.spent} on ${many(n, "creator")}`, el("span", { className: "badge" }, own ? example ? "Example, made-up figures" : "Your quotes" : plan.quoted === n ? "Real quotes" : plan.quoted ? `${n - plan.quoted} of ${n} prices simulated` : "Simulated prices"));
   $("kept").textContent = plan.kept || (own ? "An estimate from the views you typed. Our tests were on YouTube, not Instagram." : plan.small && !real ? `Only ${many(n, "creator")}, so one weak video could sink it. Treat the promise with care.` : "");
@@ -123,10 +123,10 @@ function measure() {
   const gap = rows[0].getBoundingClientRect().height, W = innerWidth;
   if (small) {
     const A = $("axis").getBoundingClientRect(), top = A.top + scrollY, end = top + A.height - 92; F = { vert: 1, lo: 6, hi: flow.width - 6, fut: end - y, w: flow.width, h: flow.height };
-    Silk.layout({ vert: 1, lanes: L, gap, y0: y + $("from").offsetHeight + 8, cl: R.top + scrollY - 6, cr: top + 6, fut: end, lo: x + F.lo, hi: x + F.hi, gut: x, wide: 68, rest: rest ? mid(rest) : top }, true);
+    Silk.layout({ stage: $("stage").offsetHeight, vert: 1, lanes: L, gap, y0: y + $("from").offsetHeight + 8, cl: R.top + scrollY - 6, cr: top + 6, fut: end, lo: x + F.lo, hi: x + F.hi, gut: x, wide: 68, rest: rest ? mid(rest) : top }, true);
   } else {
     const h = flow.height, fut = Math.round(flow.width - 158); F = { vert: 0, lo: h - 14, hi: 14, fut, w: flow.width, h };
-    Silk.layout({ vert: 0, lanes: L, gap, beam: y + h * .52, thick: Math.min(h * .24, 130), cl: R.left, cr: R.right, fut: x + fut, lo: y + F.lo, hi: y + F.hi, rest: rest ? mid(rest) : y + h }, false);
+    Silk.layout({ stage: $("stage").offsetHeight, vert: 0, lanes: L, gap, beam: y + h * .52, thick: Math.min(h * .24, 130), cl: R.left, cr: R.right, fut: x + fut, lo: y + F.lo, hi: y + F.hi, rest: rest ? mid(rest) : y + h }, false);
   }
 }
 { let drag = false; const near = e => plan && !real && !phone() && (r => e.clientX > r.left + $("rows").offsetLeft + $("rows").offsetWidth + 60 && e.clientY > r.top && e.clientY < r.bottom)($("flow").getBoundingClientRect()), move = e => setLine((F.lo - (e.clientY - $("flow").getBoundingClientRect().top)) / (F.lo - F.hi));
@@ -144,10 +144,10 @@ function person(q) {
 }
 
 /* ---------- the panel ---------- */
-const TABS = { creators: "Creators", auditor: "Auditor", even: "Break even", own: "Your own shortlist" };
+const TABS = ["creators", "auditor", "even", "own"];
 function details(t) {
-  if (base) back(); tab = t; $("panel-error").textContent = ""; const some = plan && !plan.own ? Object.keys(TABS) : plan ? ["creators", "even", "own"] : ["own"]; if (!some.includes(t)) t = tab = some[0];
-  $("panel-tabs").replaceChildren(...some.map(k => { const b = btn(TABS[k], () => details(k)); b.setAttribute("aria-pressed", k === t); return b; })); $("panel-in").replaceChildren(...({ creators, auditor, even, own: ownList }[t])().filter(Boolean)); if (!$("panel").open) $("panel").showModal(); $("panel").scrollTop = 0;
+  if (base) back(); tab = t; $("panel-error").textContent = ""; const some = plan && !plan.own ? TABS : plan ? ["creators", "even", "own"] : ["own"]; if (!some.includes(t)) t = tab = some[0];
+  $("panel-tabs").replaceChildren(...some.map(k => { const b = btn("", () => details(k)); b.append(...$("nav").querySelector(`[data-tab=${k}]`).cloneNode(true).childNodes); b.setAttribute("aria-pressed", k === t); return b; })); $("panel-in").replaceChildren(...({ creators, auditor, even, own: ownList }[t])().filter(Boolean)); if (!$("panel").open) $("panel").showModal(); $("panel-tabs").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); $("panel").scrollTop = 0;
 }
 /* "82,000, 61,000", "82000,61000" and "82k 1.4 lakh" all read the same way. */
 const many_ = t => { t = String(t).toLowerCase().replace(/([\d.])\s*(k|lakhs?|lacs?|m|million|crores?)\b/g, (_, d, u) => d + u[0] + " "); return (/[;\s]/.test(t.trim()) ? t.split(/,?[;\s]+/) : t.split(/,(?=\d{4})/)).map(x => (parseFloat(x.replace(/,/g, "")) || 0) * ({ k: 1e3, l: 1e5, m: 1e6, c: 1e7 }[x.replace(/,/g, "").slice(-1)] || 1)).filter(v => v > 0); };
@@ -183,7 +183,7 @@ function ownList() {
     el("div", { className: "end" }, el("button", { type: "button", className: "go", onclick: () => run(async () => {
       const rows = mine.map(r => ({ subject: r[1], quote: num(r[2]), views: many_(r[3]) })), out = await call({ do: "list", rows, cur, budget: num(cap_.value) || null, state: null }); const from = plan ? plan.floor : 0; $("panel").close(); state = null; past = []; real = base = null; plan = out.plan; show("work"); scrollTo(0, 0); draw(from);
     }, m => $("panel-error").textContent = m) }, "Test this list")),
-    el("p", { style: "margin-top:1.75rem;color:var(--ivory)" }, "Empirical Portfolio Risk & Staged Escrow Mode"), el("p", {}, "It uses the views you typed, less 14% because sponsored posts got fewer in our data, and the swing we measured for each subject on YouTube. Our model was never trained on Instagram, so check each creator’s own report before you pay.")];
+    el("p", { style: "margin-top:1.75rem;color:var(--ivory)" }, "Your own shortlist, stress-tested"), el("p", {}, "It uses the views you typed, less 14% because sponsored posts got fewer in our data, and the swing we measured for each subject on YouTube. Our model was never trained on Instagram, so check each creator’s own report before you pay.")];
 }
 
 /* ---------- the report ---------- */
@@ -248,5 +248,5 @@ $("rules-form").onsubmit = e => {
 $("week").onchange = () => { if (plan && !plan.own) { const t = state.goal; $("rules").close(); begin(t); } };
 if (phone()) $("goal").placeholder = "Product and budget";
 $("try").append(...TRY.map(t => btn(t, () => { $("goal").value = t; begin(t); })), btn("Or test your own shortlist", () => details("own"), "link"));
-addEventListener("scroll", scrolled, { passive: true }); { let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (plan) { measure(); setLine(line); } scrolled(); }, 60); }); } document.fonts.ready.then(() => { if (plan) { measure(); setLine(line); } });
+addEventListener("scroll", scrolled, { passive: true }); { let t, w = innerWidth; addEventListener("resize", () => { if (Silk.lite.matches && innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => { if (plan) { measure(); setLine(line); } scrolled(); }, 60); }); } document.fonts.ready.then(() => { if (plan) { measure(); setLine(line); } });
 call({ do: "weeks", week: 0 }).then(o => { subjects = o.subjects; $("week").append(...o.weeks.map(w => el("option", { value: w.day, textContent: w.name }))); $("week").value = o.first; $("avoid").append(...["gaming", "tech", "beauty", "lifestyle", "fashion", "food", "comedy", "music", "photo", "fitness"].map(t => el("label", {}, el("input", { type: "checkbox", value: t }), cap(t)))); }).catch(e => { $("start-error").textContent = e.message; });
