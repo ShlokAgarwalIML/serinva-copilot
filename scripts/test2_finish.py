@@ -1,6 +1,6 @@
 """Finishes Test 2 in smaller requests, without touching test2_llm_baseline.py. Every answer still comes from one model.
 
-  python3 scripts/test2_finish.py                              the original model, 15 posts at a time, for at most 10 minutes
+  python3 scripts/test2_finish.py                              the original model, 15 posts at a time, for at most 30 minutes
   python3 scripts/test2_finish.py gemini-3.5-flash-lite 30     a separate, complete run of another model, kept in its own file"""
 import signal
 import sys
@@ -9,7 +9,7 @@ import urllib.error
 
 import test2_llm_baseline as t
 
-WAITS, CAP = (15, 30, 60, 90), 600      # seconds to wait after each "busy" reply; the whole run stops at CAP
+WAITS, CAP = (180,) * 4, 1800      # 3 minutes after each "busy" reply, as each try may count against the day's 20; the run stops at CAP
 
 
 def ask(lines, ids, send):

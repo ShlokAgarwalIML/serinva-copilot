@@ -2,5 +2,8 @@
 pandas>=3,<4
 pyarrow>=23
 scikit-learn==1.9.0
+lightgbm==4.7.0
+scipy
 zstandard
 pytest>=9
+# Only for v2.families, the comparison of four kinds of model: pip install catboost==1.2.10

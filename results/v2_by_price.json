@@ -1,0 +1,31 @@
+{
+ "set": "open",
+ "campaigns": 350,
+ "views against planning on usual views": {
+  "all": [
+   1.1375,
+   1.0945,
+   1.1761
+  ],
+  "big names at a premium": [
+   1.0291,
+   1.0096,
+   1.0511
+  ],
+  "big names discounted": [
+   1.02,
+   1.0104,
+   1.0282
+  ],
+  "price follows followers": [
+   1.02,
+   1.0075,
+   1.0299
+  ],
+  "price follows usual views": [
+   1.5638,
+   1.3791,
+   1.7618
+  ]
+ }
+}

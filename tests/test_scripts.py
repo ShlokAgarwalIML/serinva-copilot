@@ -72,3 +72,12 @@ def test_llm_baseline_ignores_a_key_left_in_the_shell(tmp_path, monkeypatch):
     monkeypatch.setattr(t, "ROOT", tmp_path)
     monkeypatch.setenv("GEMINI_API_KEY", "stale")
     assert t.key() == "fresh"
+
+
+def test_repeat_test_spots_a_change_but_not_rounding(tmp_path):
+    r = load("repeat_test")
+    a = {"x": {"y": [.5, .25]}, "ok": True}
+    assert r.gaps(a, {"x": {"y": [.5 + 1e-9, .25]}, "ok": True}) == []
+    assert r.gaps(a, {"x": {"y": [.5, .26]}, "ok": True}) == [("x > y[1]", .25, .26)]
+    assert len(r.gaps(a, {"x": {"y": [.5]}})) == 2                               # a missing number and a missing key both count
+    assert r.fingerprints()[0] == []                                             # the published code is still the frozen code

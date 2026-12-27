@@ -1,4 +1,5 @@
-"""Test 2 for Lean v2: the same 300 locked ads Gemini forecast. Nothing is fitted, and v2.final is not run again. Usage: python -m v2.test2 [another model's name]"""
+"""Test 2 for Lean v2: the locked ads Gemini forecast, in question order. 300 were planned, 255 were answered before the free limit ran out,
+and the stop was fixed before anything was scored. Nothing is fitted, and v2.final is not run again. Usage: python -m v2.test2 [another model's name]"""
 import json
 import sys
 
@@ -40,9 +41,11 @@ def main():
     assert {x["model"] for x in asked} == {t.MODEL}, "models are never mixed"
     done = {int(k): v for x in asked for k, v in x["forecasts"].items()}
     size = {int(k): len(x["forecasts"]) for x in asked for k in x["forecasts"]}
-    assert sorted(done) == list(range(t.N)), f"only {len(done)} posts answered"
-    y, g = m.y.to_numpy(float), np.log(np.array([done[i] for i in range(t.N)]))
-    M = {"Lean v2": p[["lo", "mid", "hi"]].to_numpy(), THEM: g, "usual views": np.zeros((t.N, 3))}
+    n = len(done)
+    assert sorted(done) == list(range(n)), "answers are missing in the middle"
+    m, p = m.head(n), p.head(n)
+    y, g = m.y.to_numpy(float), np.log(np.array([done[i] for i in range(n)]))
+    M = {"Lean v2": p[["lo", "mid", "hi"]].to_numpy(), THEM: g, "usual views": np.zeros((n, 3))}
     def table(k):
         out = {}
         for n, v in M.items():
@@ -59,9 +62,9 @@ def main():
         q = [M[n][k][:, 2] - M[n][k][:, 0] + 10 * (np.maximum(M[n][k][:, 0] - y[k], 0) + np.maximum(y[k] - M[n][k][:, 2], 0)) for n in ("Lean v2", THEM)]
         out["Lean v2 range score lower by"] = [1 - q[0].mean() / q[1].mean(), *np.quantile(1 - q[0][i].mean(1) / q[1][i].mean(1), [.025, .975])]
         return out
-    at = np.arange(t.N)
-    out = {"label": "Another look at locked creators, nothing tuned", "model": t.MODEL, "all 300": table(at), **({f"asked {n} at a time ({sum(v == n for v in size.values())} posts)": table(np.array([i for i in at if size[i] == n])) for n in sorted(set(size.values()))} if len(set(size.values())) > 1 else {})}
-    for x in list(out.values())[2:3]:
+    at = np.arange(n)
+    out = {"label": "Another look at locked creators, nothing tuned", "model": t.MODEL, "posts planned": t.N, "posts answered": n, "all answered": table(at), **({f"asked {b} at a time ({sum(v == b for v in size.values())} posts)": table(np.array([i for i in at if size[i] == b])) for b in sorted(set(size.values()))} if len(set(size.values())) > 1 else {})}
+    for x in [out["all answered"]]:
         lo, hi = x["Lean v2 error lower by"][1:]
         out["verdict on error"] = "Lean v2 wins" if lo > 0 else "Gemini wins" if hi < 0 else "too close to call"
         lo, hi = x["Lean v2 range score lower by"][1:]

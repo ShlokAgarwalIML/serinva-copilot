@@ -1,0 +1,148 @@
+{
+ "label": "Another look at locked creators, nothing tuned",
+ "model": "gemini-3.8-flash",
+ "posts planned": 300,
+ "posts answered": 255,
+ "all answered": {
+  "Lean v2": {
+   "log MAE": 0.6984,
+   "median miss, times": 1.6826,
+   "median actual / forecast": 1.0662,
+   "80% range held": 0.8549,
+   "average width (log)": 2.3711,
+   "typical width, high / low": 9.7493,
+   "range score, lower is better": 3.392
+  },
+  "gemini-3.8-flash": {
+   "log MAE": 0.7181,
+   "median miss, times": 1.6811,
+   "median actual / forecast": 0.9278,
+   "80% range held": 0.7686,
+   "average width (log)": 2.0141,
+   "typical width, high / low": 6.6667,
+   "range score, lower is better": 3.4385
+  },
+  "usual views": {
+   "log MAE": 0.735,
+   "median miss, times": 1.6793,
+   "median actual / forecast": 0.8671
+  },
+  "Lean v2 error lower by": [
+   0.0274,
+   -0.0241,
+   0.0756
+  ],
+  "Lean v2 range score lower by": [
+   0.0135,
+   -0.0467,
+   0.0723
+  ]
+ },
+ "asked 10 at a time (60 posts)": {
+  "Lean v2": {
+   "log MAE": 0.691,
+   "median miss, times": 1.5874,
+   "median actual / forecast": 0.8574,
+   "80% range held": 0.8,
+   "average width (log)": 2.4517,
+   "typical width, high / low": 11.5594,
+   "range score, lower is better": 3.7821
+  },
+  "gemini-3.8-flash": {
+   "log MAE": 0.7524,
+   "median miss, times": 1.7119,
+   "median actual / forecast": 0.7486,
+   "80% range held": 0.7667,
+   "average width (log)": 2.0976,
+   "typical width, high / low": 7.8174,
+   "range score, lower is better": 3.6163
+  },
+  "usual views": {
+   "log MAE": 0.8301,
+   "median miss, times": 1.7728,
+   "median actual / forecast": 0.6652
+  },
+  "Lean v2 error lower by": [
+   0.0816,
+   -0.0,
+   0.1761
+  ],
+  "Lean v2 range score lower by": [
+   -0.0458,
+   -0.1514,
+   0.0384
+  ]
+ },
+ "asked 15 at a time (75 posts)": {
+  "Lean v2": {
+   "log MAE": 0.6672,
+   "median miss, times": 1.7615,
+   "median actual / forecast": 1.0747,
+   "80% range held": 0.8533,
+   "average width (log)": 2.3119,
+   "typical width, high / low": 9.171,
+   "range score, lower is better": 2.9313
+  },
+  "gemini-3.8-flash": {
+   "log MAE": 0.6778,
+   "median miss, times": 1.7633,
+   "median actual / forecast": 0.952,
+   "80% range held": 0.76,
+   "average width (log)": 1.9631,
+   "typical width, high / low": 6.7188,
+   "range score, lower is better": 3.0496
+  },
+  "usual views": {
+   "log MAE": 0.7155,
+   "median miss, times": 1.7006,
+   "median actual / forecast": 0.8584
+  },
+  "Lean v2 error lower by": [
+   0.0155,
+   -0.0938,
+   0.1144
+  ],
+  "Lean v2 range score lower by": [
+   0.0388,
+   -0.0776,
+   0.1476
+  ]
+ },
+ "asked 30 at a time (120 posts)": {
+  "Lean v2": {
+   "log MAE": 0.7216,
+   "median miss, times": 1.7,
+   "median actual / forecast": 1.1797,
+   "80% range held": 0.8833,
+   "average width (log)": 2.3679,
+   "typical width, high / low": 9.6069,
+   "range score, lower is better": 3.4849
+  },
+  "gemini-3.8-flash": {
+   "log MAE": 0.7262,
+   "median miss, times": 1.5804,
+   "median actual / forecast": 0.9709,
+   "80% range held": 0.775,
+   "average width (log)": 2.0042,
+   "typical width, high / low": 6.2775,
+   "range score, lower is better": 3.5926
+  },
+  "usual views": {
+   "log MAE": 0.6996,
+   "median miss, times": 1.5875,
+   "median actual / forecast": 1.0157
+  },
+  "Lean v2 error lower by": [
+   0.0063,
+   -0.068,
+   0.0755
+  ],
+  "Lean v2 range score lower by": [
+   0.03,
+   -0.0642,
+   0.1198
+  ]
+ },
+ "verdict on error": "too close to call",
+ "verdict on ranges": "too close to call"
+}

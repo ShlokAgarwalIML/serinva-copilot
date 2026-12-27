@@ -12,4 +12,11 @@ node_modules/
 .pytest_cache/
 .claude/
 .vercel/
-docs/report.html
+deliverables/*.mp4
+deliverables/video_scripts/clips/
+deliverables/video_scripts/my_voice/
+deliverables/video_scripts/audio/music.wav
+deliverables/video_scripts/audio/sfx.wav
+deliverables/video_scripts/audio/my_*.wav
+deliverables/deck/art/*.png
+results/repeat_*.json
